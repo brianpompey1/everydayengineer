@@ -39,6 +39,8 @@ export default function EENav() {
         })}
       </div>
       <div className="ee-nav-cta">
+        {/* The link row is hidden on smaller screens; keep the shop reachable. */}
+        <Link href="/shop" className="ee-nav-shop">Shop</Link>
         {!isLoaded ? null : isSignedIn ? (
           <Link
             href="/today"

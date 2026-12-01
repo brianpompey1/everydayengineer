@@ -85,6 +85,8 @@ export default function EEMemberNav() {
 
       {/* Right actions */}
       <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+        {/* The link row is hidden on smaller screens; keep the shop reachable. */}
+        <Link href="/shop" className="ee-nav-shop">Shop</Link>
         <button
           style={{
             width: 36, height: 36, borderRadius: '50%',

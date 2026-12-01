@@ -388,6 +388,7 @@ a { color: inherit; text-decoration: none; }
 }
 .ee-nav-links a:hover { color: var(--ee-ink); }
 .ee-nav-cta { display: flex; gap: 10px; align-items: center; }
+.ee-nav-shop { display: none; padding: 10px 6px; font-size: 14px; font-weight: 600; color: var(--ee-ink); }
 
 /* ── Footer ── */
 .ee-foot {
@@ -494,6 +495,7 @@ a { color: inherit; text-decoration: none; }
   .ee-h2 { font-size: 42px; }
   .ee-nav { padding: 0 32px; }
   .ee-nav-links { display: none; }
+  .ee-nav-shop { display: inline-block; }
   .ee-foot { padding: 48px 32px 24px; }
   .ee-hero-headline { font-size: 72px; }
 }
@@ -503,6 +505,8 @@ a { color: inherit; text-decoration: none; }
   .ee-h1 { font-size: 36px; }
   .ee-h2 { font-size: 28px; }
   .ee-nav { padding: 0 20px; }
+  .ee-nav-cta { gap: 6px; }
+  .ee-nav-cta .ee-btn { padding: 9px 11px !important; white-space: nowrap; }
   .ee-foot { padding: 40px 20px 24px; }
 
   /* Section padding */
@@ -665,4 +669,12 @@ a { color: inherit; text-decoration: none; }
   .ee-shop-head { padding: 40px 20px 24px; }
   .ee-shop-grid-wrap { padding: 24px 20px 64px; }
   .ee-shop-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; }
+}
+
+/* Very small phones: keep the header buttons on screen. */
+@media (max-width: 359px) {
+  .ee-nav { padding: 0 14px; }
+  .ee-nav-cta { gap: 4px; }
+  .ee-nav-cta .ee-btn { padding: 8px 8px !important; font-size: 12px !important; }
+  .ee-nav-shop { padding: 10px 4px; font-size: 13px; }
 }

@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { addToCart } from '@/lib/cart';
+import Description from './Description';
 import Stepper from '../components/Stepper';
 import { restockAction } from '../actions';
 import { setPartOptions, usd, MAX_PER_LINE, type Product } from '@/lib/shop-types';
@@ -49,7 +50,7 @@ export default function ProductView({ product, catalog, email }: { product: Prod
     <div>
       <h1 style={{ fontSize: 36, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1 }}>{product.name}</h1>
       <div style={{ fontSize: 22, fontWeight: 700, marginTop: 10 }}>{usd(product.price_cents)}</div>
-      {product.description && <p className="ee-body" style={{ marginTop: 16, fontSize: 15 }}>{product.description}</p>}
+      {product.description && <Description text={product.description} />}
       {allSoldOut && !soldOutPick && (
         <div style={{ marginTop: 18, padding: '12px 14px', background: 'var(--ee-paper-2)', borderRadius: 6, fontSize: 14 }}>
           <strong>Sold out.</strong> {oneSize ? '' : 'Choose your size '}to get an email when it&apos;s back.

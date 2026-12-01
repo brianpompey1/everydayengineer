@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import { currentUser } from '@clerk/nextjs/server';
 import EENav from '../../components/EENav';
 import EEFooter from '../../components/EEFooter';
-import EEPhoto from '../../components/EEPhoto';
 import CartLink from '../components/CartLink';
+import Gallery from './Gallery';
 import ProductView from './ProductView';
 import { getCatalog, sweepExpiredOrders } from '@/lib/shop';
 
@@ -30,26 +30,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <section className="ee-product-page">
-        <div style={{ display: 'grid', gap: 12 }}>
-          <div style={{ overflow: 'hidden', borderRadius: 8 }}>
-            <EEPhoto
-              tone="paper"
-              src={product.images[0]}
-              alt={product.name}
-              label={product.images[0] ? '' : product.name.toUpperCase()}
-              style={{ aspectRatio: '4/5' }}
-            />
-          </div>
-          {product.images.length > 1 && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
-              {product.images.slice(1).map((src) => (
-                <div key={src} style={{ overflow: 'hidden', borderRadius: 6 }}>
-                  <EEPhoto tone="paper" src={src} alt={product.name} style={{ aspectRatio: '1/1' }} />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <Gallery key={product.slug} images={product.images} name={product.name} />
 
         <ProductView product={product} catalog={catalog} email={email} />
       </section>

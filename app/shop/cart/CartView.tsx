@@ -3,9 +3,9 @@
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useCart, setQuantity } from '@/lib/cart';
-import { checkoutAction } from '../actions';
+import { checkCodeAction, checkoutAction } from '../actions';
 import Stepper from '../components/Stepper';
-import { SHIPPING_CENTS, MAX_PER_LINE, usd, type CartLine, type Fulfillment, type Product } from '@/lib/shop-types';
+import { SHIPPING_CENTS, MAX_PER_LINE, unitDiscount, usd, type CartLine, type Fulfillment, type Product, type ShopCode } from '@/lib/shop-types';
 
 /** Turns a stored cart line into what to show, using today's prices and stock. */
 function describe(line: CartLine, catalog: Product[]) {
@@ -22,21 +22,25 @@ function describe(line: CartLine, catalog: Product[]) {
   return { product, detail: line.size === 'One size' ? '' : line.size ?? '', stock: variant?.stock ?? 0 };
 }
 
-export default function CartView({ catalog, canceled }: { catalog: Product[]; canceled: boolean }) {
+export default function CartView({ catalog, canceled, initialCode }: { catalog: Product[]; canceled: boolean; initialCode: ShopCode | null }) {
   const cart = useCart();
   const [fulfillment, setFulfillment] = useState<Fulfillment>('ship');
+  const [code, setCode] = useState<ShopCode | null>(initialCode);
   const [error, setError] = useState('');
   const [pending, start] = useTransition();
 
   const rows = cart.map((line) => ({ line, info: describe(line, catalog) }));
   const problems = rows.filter(({ line, info }) => !info || info.stock < line.quantity);
   const subtotal = rows.reduce((n, { line, info }) => n + (info ? info.product.price_cents * line.quantity : 0), 0);
+  const discount = code
+    ? rows.reduce((n, { line, info }) => n + (info ? unitDiscount(info.product.price_cents, code.percentOff) * line.quantity : 0), 0)
+    : 0;
   const shipping = fulfillment === 'ship' ? SHIPPING_CENTS : 0;
 
   function checkout() {
     setError('');
     start(async () => {
-      const res = await checkoutAction(cart, fulfillment);
+      const res = await checkoutAction(cart, fulfillment, code?.code);
       if (res.ok) window.location.href = res.url;
       else setError(res.error);
     });
@@ -121,12 +125,15 @@ export default function CartView({ catalog, canceled }: { catalog: Product[]; ca
           ))}
         </div>
 
+        <CodeBox code={code} onChange={(c) => { setCode(c); setError(''); }} />
+
         <div style={{ marginTop: 20, display: 'grid', gap: 8, fontSize: 14 }}>
           <Row label="Subtotal" value={usd(subtotal)} />
+          {code && <Row label={`Discount (${code.percentOff}% off)`} value={`−${usd(discount)}`} />}
           <Row label={fulfillment === 'ship' ? 'Shipping' : 'Pickup'} value={shipping ? usd(shipping) : 'Free'} />
           <Row label="Tax" value="Calculated at checkout" muted />
           <div style={{ borderTop: '1px solid var(--ee-line)', paddingTop: 10 }}>
-            <Row label="Total before tax" value={usd(subtotal + shipping)} strong />
+            <Row label="Total before tax" value={usd(subtotal - discount + shipping)} strong />
           </div>
         </div>
 
@@ -150,6 +157,58 @@ export default function CartView({ catalog, canceled }: { catalog: Product[]; ca
         </p>
       </div>
     </section>
+  );
+}
+
+function CodeBox({ code, onChange }: { code: ShopCode | null; onChange: (c: ShopCode | null) => void }) {
+  const [typed, setTyped] = useState('');
+  const [error, setError] = useState('');
+  const [pending, start] = useTransition();
+
+  if (code) {
+    return (
+      <div style={{ marginTop: 20, padding: '10px 14px', background: 'var(--ee-lavender)', borderRadius: 6, fontSize: 14, display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+        <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}><strong>{code.code}</strong> applied</span>
+        <button
+          type="button"
+          onClick={() => onChange(null)}
+          style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--ee-ink-3)', fontSize: 13, textDecoration: 'underline' }}
+        >
+          Remove code
+        </button>
+      </div>
+    );
+  }
+  return (
+    <form
+      style={{ marginTop: 20 }}
+      onSubmit={(e) => {
+        e.preventDefault();
+        setError('');
+        start(async () => {
+          const res = await checkCodeAction(typed);
+          if (res.ok) { setTyped(''); onChange(res.code); } else setError(res.error);
+        });
+      }}
+    >
+      <label className="ee-label" htmlFor="shop-code">Discount code</label>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <input
+          id="shop-code"
+          className="ee-input"
+          required
+          maxLength={40}
+          autoComplete="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          value={typed}
+          onChange={(e) => { setTyped(e.target.value); setError(''); }}
+          style={{ flex: 1, minWidth: 0 }}
+        />
+        <button type="submit" className="ee-btn ee-btn-ghost" disabled={pending || !typed.trim()}>{pending ? 'Checking…' : 'Apply'}</button>
+      </div>
+      {error && <div role="alert" style={{ marginTop: 8, color: '#C0392B', fontSize: 13 }}>{error}</div>}
+    </form>
   );
 }
 

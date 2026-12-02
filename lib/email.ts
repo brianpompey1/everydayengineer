@@ -440,6 +440,8 @@ interface OrderEmailContext {
       state?: string | null; postal_code?: string | null; country?: string | null;
     } | null;
     subtotal_cents: number;
+    discount_code?: string | null;
+    discount_cents?: number | null;
     shipping_cents: number | null;
     tax_cents: number | null;
     total_cents: number | null;
@@ -476,6 +478,7 @@ function orderTable({ order, items }: OrderEmailContext): string {
         ${lines}
         <tr><td colspan="2" style="border-top:1px solid rgba(15,26,46,0.10);padding-top:4px;"></td></tr>
         ${row('Subtotal', usd(order.subtotal_cents))}
+        ${order.discount_cents ? row(`Discount (${esc(order.discount_code ?? '')})`, `−${usd(order.discount_cents)}`) : ''}
         ${row(order.fulfillment === 'pickup' ? 'Pickup' : 'Shipping', order.shipping_cents ? usd(order.shipping_cents) : 'Free')}
         ${order.tax_cents ? row('Tax', usd(order.tax_cents)) : ''}
         ${row('Total', usd(order.total_cents ?? order.subtotal_cents), true)}
@@ -527,6 +530,7 @@ export function newOrderAlert(ctx: OrderEmailContext) {
         ['Customer', order.customer_name ?? ''],
         ['Email', order.email ?? ''],
         ['Phone', order.phone ?? ''],
+        ...(order.discount_cents ? [['Code', `${order.discount_code} (−${usd(order.discount_cents)})`] as [string, string]] : []),
         ['Total', usd(order.total_cents ?? order.subtotal_cents)],
       ])}
       ${order.fulfillment === 'ship'

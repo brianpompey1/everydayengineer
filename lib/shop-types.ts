@@ -45,6 +45,14 @@ export type Fulfillment = 'ship' | 'pickup';
 export const SHIPPING_CENTS = 800;
 export const MAX_PER_LINE = 10;
 
+export interface ShopCode {
+  code: string;
+  percentOff: number;
+}
+
+/** What a code takes off one unit. Merchandise only — never shipping. */
+export const unitDiscount = (unitCents: number, percentOff: number) => Math.round((unitCents * percentOff) / 100);
+
 export const usd = (cents: number) => `$${(cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)}`;
 
 export const cartLineKey = (slug: string, size?: string, parts?: { slug: string; size: string }[]) =>

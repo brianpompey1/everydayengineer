@@ -79,6 +79,12 @@ export default async function OrderPage({
                     <span style={{ fontWeight: 600 }}>{usd(i.unit_cents * i.quantity)}</span>
                   </div>
                 ))}
+                {order.discount_cents > 0 && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                    <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>Discount ({order.discount_code})</span>
+                    <span style={{ fontWeight: 600 }}>−{usd(order.discount_cents)}</span>
+                  </div>
+                )}
                 <div style={{ borderTop: '1px solid var(--ee-line)', paddingTop: 8, display: 'flex', justifyContent: 'space-between', fontWeight: 700 }}>
                   <span>Total</span>
                   <span>{usd(order.total_cents ?? order.subtotal_cents)}</span>

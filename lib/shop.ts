@@ -7,10 +7,12 @@ import { CONTACT_EMAIL } from './contact';
 import {
   MAX_PER_LINE,
   SHIPPING_CENTS,
+  unitDiscount,
   usd,
   type CartLine,
   type Fulfillment,
   type Product,
+  type ShopCode,
 } from './shop-types';
 
 /**
@@ -104,6 +106,23 @@ function priceCart(cart: CartLine[], catalog: Product[]): PricedLine[] {
 const lineLabel = (l: { name: string; detail: string; quantity: number }) =>
   `${l.name}${l.detail ? ` (${l.detail})` : ''} ×${l.quantity}`;
 
+// ── Discount codes ─────────────────────────────────────────
+
+/** The active shop code matching what was typed, or null. Managed in Supabase → shop_codes. */
+export async function findShopCode(typed: string): Promise<ShopCode | null> {
+  const clean = String(typed ?? '').trim();
+  // Also keeps % and _ (wildcards in the lookup below) out.
+  if (!/^[A-Za-z0-9-]{3,40}$/.test(clean)) return null;
+  const { data, error } = await supabaseAdmin
+    .from('shop_codes')
+    .select('code, percent_off')
+    .ilike('code', clean)
+    .eq('is_active', true)
+    .maybeSingle();
+  if (error) throw error;
+  return data ? { code: data.code.toUpperCase(), percentOff: data.percent_off } : null;
+}
+
 // ── Checkout ───────────────────────────────────────────────
 
 export type CheckoutResult = { ok: true; url: string } | { ok: false; error: string };
@@ -113,6 +132,7 @@ export async function startOrderCheckout(input: {
   fulfillment: Fulfillment;
   memberId?: string | null;
   email?: string | null;
+  code?: string | null;
 }): Promise<CheckoutResult> {
   await sweepExpiredOrders();
 
@@ -127,6 +147,13 @@ export async function startOrderCheckout(input: {
     throw err;
   }
 
+  const code = input.code ? await findShopCode(input.code) : null;
+  if (input.code && !code) {
+    return { ok: false, error: "That discount code isn't valid anymore. Remove it to continue." };
+  }
+  const off = (unitCents: number) => (code ? unitDiscount(unitCents, code.percentOff) : 0);
+  const discount = lines.reduce((n, l) => n + off(l.unit_cents) * l.quantity, 0);
+
   const subtotal = lines.reduce((n, l) => n + l.unit_cents * l.quantity, 0);
   const shipping = fulfillment === 'ship' ? SHIPPING_CENTS : 0;
 
@@ -137,6 +164,7 @@ export async function startOrderCheckout(input: {
       fulfillment,
       subtotal_cents: subtotal,
       shipping_cents: shipping,
+      ...(code ? { discount_code: code.code, discount_cents: discount } : {}),
       member_id: input.memberId ?? null,
       email: input.email ?? null,
       summary: lines.map(lineLabel).join(', '),
@@ -188,11 +216,13 @@ export async function startOrderCheckout(input: {
         quantity: l.quantity,
         price_data: {
           currency: 'usd',
-          unit_amount: l.unit_cents,
+          unit_amount: l.unit_cents - off(l.unit_cents),
           ...(taxOn ? { tax_behavior: 'exclusive' as const } : {}),
           product_data: {
             name: l.name,
-            ...(l.detail ? { description: l.detail } : {}),
+            ...(l.detail || code
+              ? { description: [l.detail, code && `${code.percentOff}% off with ${code.code}`].filter(Boolean).join(' — ') }
+              : {}),
             tax_code: l.product.tax_code,
           },
         },
@@ -229,7 +259,7 @@ export async function startOrderCheckout(input: {
       },
       expires_at: Math.floor(Date.now() / 1000) + HOLD_MINUTES * 60,
       success_url: `${SITE_URL}/shop/order/${order.id}?t=${token}&paid=1`,
-      cancel_url: `${SITE_URL}/shop/cart?canceled=${order.id}&t=${token}`,
+      cancel_url: `${SITE_URL}/shop/cart?canceled=${order.id}&t=${token}${code ? `&code=${encodeURIComponent(code.code)}` : ''}`,
     });
 
     await supabaseAdmin.from('orders').update({ stripe_session_id: session.id }).eq('id', order.id);

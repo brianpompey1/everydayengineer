@@ -80,7 +80,9 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
               Hoops, labs, brunches, and retreats. RSVPs are members-only.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/eec-nyc-navy.png" alt="Everyday Engineer Club, New York City" className="ee-events-seal" />
             <button
               onClick={() => setView(view === 'list' ? 'calendar' : 'list')}
               className={view === 'calendar' ? 'ee-btn ee-btn-dark' : 'ee-btn ee-btn-ghost'}

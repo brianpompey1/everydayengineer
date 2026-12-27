@@ -69,7 +69,8 @@ function shell(bodyHtml: string): string {
   <div style="background:#F6F5F1;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
     <div style="max-width:540px;margin:0 auto;background:#ffffff;border:1px solid rgba(15,26,46,0.10);border-radius:12px;overflow:hidden;">
       <div style="background:#0F1A2E;padding:22px 28px;">
-        <span style="color:#E8B520;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+        <img src="https://everydayeng.com/brand/e-cream.png" width="25" height="30" alt="" style="vertical-align:middle;margin-right:14px;border:0;" />
+        <span style="vertical-align:middle;color:#E8B520;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
           Everyday Engineer Club
         </span>
       </div>

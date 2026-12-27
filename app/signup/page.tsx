@@ -183,7 +183,7 @@ export default function SignUpPage() {
       <div className="ee-signup-grid" style={{ background: 'var(--ee-paper)' }}>
         <div className="ee-signup-form" style={{ padding: '48px 64px', display: 'flex', flexDirection: 'column' }}>
           <EELogo />
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 460 }}>
+          <div style={{ flex: 1, paddingTop: 28, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 460 }}>
             <div className="ee-eyebrow">VERIFY YOUR EMAIL</div>
             <h1 className="ee-h2" style={{ marginTop: 14, fontSize: 44 }}>Check your inbox.</h1>
             <p className="ee-body" style={{ marginTop: 16 }}>
@@ -252,7 +252,7 @@ export default function SignUpPage() {
       <div className="ee-signup-form" style={{ padding: '48px 64px', display: 'flex', flexDirection: 'column' }}>
         <EELogo />
 
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 460 }}>
+        <div style={{ flex: 1, paddingTop: 28, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 460 }}>
           <div className="ee-eyebrow">CREATE YOUR ACCOUNT · FREE</div>
           <h1 className="ee-h2" style={{ marginTop: 14, fontSize: 52 }}>Join the collective.</h1>
           <p className="ee-body" style={{ marginTop: 16 }}>

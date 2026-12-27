@@ -305,20 +305,16 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ── Logo mark ── */
-.ee-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
+.ee-logo-text {
   font-family: var(--ee-sans);
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: -0.04em;
-  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  text-transform: none;
+  white-space: nowrap;
 }
+.ee-events-seal { width: 176px; height: 176px; display: block; }
 
 /* ── Tag / chip ── */
 .ee-tag {
@@ -505,6 +501,9 @@ a { color: inherit; text-decoration: none; }
   .ee-h1 { font-size: 36px; }
   .ee-h2 { font-size: 28px; }
   .ee-nav { padding: 0 20px; }
+  .ee-nav .ee-logo-text { display: none; }
+  .ee-signin-meta { display: none; }
+  .ee-events-seal { width: 104px; height: 104px; }
   .ee-nav-cta { gap: 6px; }
   .ee-nav-cta .ee-btn { padding: 9px 11px !important; white-space: nowrap; }
   .ee-foot { padding: 40px 20px 24px; }

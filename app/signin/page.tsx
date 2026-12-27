@@ -172,8 +172,8 @@ export default function SignInPage() {
         <span style={{ color: '#fff' }}>
           <EELogo />
         </span>
-        <span>Vol. 03 · Issue 04</span>
-        <span>Resume Session</span>
+        <span className="ee-signin-meta">Vol. 03 · Issue 04</span>
+        <span className="ee-signin-meta">Resume Session</span>
       </div>
 
       <div className="ee-signin-grid" style={{ position: 'relative' }}>

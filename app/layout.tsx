@@ -22,6 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://everydayeng.com'),
   title: 'Everyday Engineer Club — Engineering Culture, Reimagined.',
   description:
     'Everyday Engineer Club is a lifestyle community for engineers and ambitious professionals who are building more than just their careers. New York, NY.',

@@ -68,7 +68,7 @@ function FAQItem({ q, a, num }: { q: string; a: string; num: string }) {
       style={{ borderTop: '1px solid var(--ee-ink)', paddingTop: 20, cursor: 'pointer' }}
       onClick={() => setOpen(!open)}
     >
-      <span className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>Q · {num}</span>
+      <span className="ee-mono" style={{ color: 'var(--ee-accent)' }}>Q · {num}</span>
       <h3
         style={{
           fontFamily: 'var(--ee-display)',
@@ -92,7 +92,7 @@ function FAQItem({ q, a, num }: { q: string; a: string; num: string }) {
 
 export default function MembershipPage() {
   return (
-    <div style={{ background: 'var(--ee-paper)' }}>
+    <div style={{ background: 'var(--ee-bg)' }}>
       <EENav />
 
       {/* Editorial masthead */}
@@ -145,7 +145,7 @@ export default function MembershipPage() {
               key={t.name}
               style={{
                 padding: '80px 56px',
-                background: t.highlight ? 'var(--ee-navy-900)' : 'var(--ee-paper)',
+                background: t.highlight ? 'var(--ee-panel)' : 'var(--ee-bg)',
                 color: t.highlight ? '#fff' : 'var(--ee-ink)',
                 borderRight: i === 0 ? '1px solid var(--ee-ink)' : 'none',
                 position: 'relative',
@@ -158,8 +158,8 @@ export default function MembershipPage() {
                     position: 'absolute',
                     top: 80,
                     right: 56,
-                    background: 'var(--ee-gold)',
-                    color: 'var(--ee-navy-900)',
+                    background: 'var(--ee-accent)',
+                    color: 'var(--ee-panel)',
                     padding: '4px 12px',
                     borderRadius: 4,
                     fontFamily: 'var(--ee-mono)',
@@ -172,7 +172,7 @@ export default function MembershipPage() {
               )}
               <div
                 className="ee-mono"
-                style={{ color: t.highlight ? 'var(--ee-gold)' : 'var(--ee-gold-deep)' }}
+                style={{ color: t.highlight ? 'var(--ee-accent)' : 'var(--ee-accent)' }}
               >
                 TIER 0{i + 1} · {t.sub.toUpperCase()}
               </div>
@@ -239,7 +239,7 @@ export default function MembershipPage() {
                         fontFamily: 'var(--ee-mono)',
                         fontSize: 11,
                         letterSpacing: '0.14em',
-                        color: t.highlight ? 'var(--ee-gold)' : 'var(--ee-gold-deep)',
+                        color: t.highlight ? 'var(--ee-accent)' : 'var(--ee-accent)',
                         width: 24,
                       }}
                     >
@@ -263,7 +263,7 @@ export default function MembershipPage() {
 
       {/* Benefits as numbered editorial entries */}
       <section style={{ padding: '120px 56px' }}>
-        <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)', marginBottom: 16 }}>
+        <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 16 }}>
           § INVENTORY · EIGHT ENTRIES
         </div>
         <h2
@@ -297,7 +297,7 @@ export default function MembershipPage() {
                   fontFamily: 'var(--ee-display)',
                   fontStyle: 'italic',
                   fontSize: 48,
-                  color: 'var(--ee-gold-deep)',
+                  color: 'var(--ee-accent)',
                 }}
               >
                 0{i + 1}.
@@ -331,8 +331,8 @@ export default function MembershipPage() {
       </section>
 
       {/* FAQ — manuscript style */}
-      <section style={{ padding: '120px 56px', background: 'var(--ee-paper-2)' }}>
-        <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)', marginBottom: 16 }}>
+      <section style={{ padding: '120px 56px', background: 'var(--ee-surface)' }}>
+        <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 16 }}>
           § APPENDIX B · COMMON QUERIES
         </div>
         <h2

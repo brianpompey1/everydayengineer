@@ -47,13 +47,13 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
   const eventFull = event.capacity != null && going >= event.capacity;
 
   return (
-    <div style={{ background: 'var(--ee-paper)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EEMemberNav />
 
       {/* Hero */}
       <section className="ee-detail-hero">
         <EEPhoto tone="warm" src={event.cover_image} alt={event.title} label="" style={{ position: 'absolute', inset: 0, borderRadius: 0 }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,19,37,0.2) 0%, rgba(10,19,37,0.75) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(23,26,30,0.2) 0%, rgba(23,26,30,0.75) 100%)' }} />
 
         <div className="ee-detail-back">
           <Link href="/events" className="ee-mono" style={{ color: 'rgba(255,255,255,0.85)' }}>← All events</Link>
@@ -61,7 +61,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
 
         <div className="ee-detail-hero-text">
           <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
-            <span className="ee-tag ee-tag-gold">
+            <span className="ee-tag ee-tag-accent">
               {formatET(date, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).toUpperCase()}
             </span>
             {event.price_cents && (
@@ -90,7 +90,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
             ].map(({ icon, label, value, sub }) => (
               <div key={label} className="ee-detail-fact">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                  <Icon d={icon} size={13} color="var(--ee-gold-deep)" />
+                  <Icon d={icon} size={13} color="var(--ee-accent)" />
                   <span className="ee-mono">{label}</span>
                 </div>
                 <div style={{ fontSize: 15, fontWeight: 700 }}>{value}</div>
@@ -112,16 +112,16 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
           <div className="ee-detail-sidebar">
             {/* Participant meter */}
             {event.capacity != null && (
-              <div style={{ background: 'var(--ee-navy-900)', color: '#fff', borderRadius: 12, padding: 24 }}>
-                <div className="ee-mono" style={{ color: 'var(--ee-gold)' }}>PARTICIPANTS</div>
+              <div style={{ background: 'var(--ee-panel)', color: '#fff', borderRadius: 12, padding: 24 }}>
+                <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>PARTICIPANTS</div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, margin: '14px 0 8px' }}>
                   <span style={{ color: 'rgba(255,255,255,0.7)' }}>{going} of {event.capacity} participants</span>
-                  <span style={{ color: eventFull ? 'var(--ee-gold)' : 'rgba(255,255,255,0.7)' }}>
+                  <span style={{ color: eventFull ? 'var(--ee-accent)' : 'rgba(255,255,255,0.7)' }}>
                     {eventFull ? 'Full' : `${spotsLeft} left`}
                   </span>
                 </div>
                 <div style={{ height: 5, background: 'rgba(255,255,255,0.15)', borderRadius: 3, overflow: 'hidden' }}>
-                  <div style={{ width: `${Math.min((going / event.capacity) * 100, 100)}%`, height: '100%', background: 'var(--ee-gold)' }} />
+                  <div style={{ width: `${Math.min((going / event.capacity) * 100, 100)}%`, height: '100%', background: 'var(--ee-accent)' }} />
                 </div>
                 {event.allow_spectators && spectators > 0 && (
                   <div className="ee-mono" style={{ color: 'rgba(255,255,255,0.5)', marginTop: 12, fontSize: 10 }}>

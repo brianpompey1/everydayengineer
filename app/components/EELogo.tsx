@@ -28,7 +28,7 @@ export default function EELogo({ size = 34, label = true, href = '/' }: EELogoPr
   const inner = (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
       <EEMark size={size} />
-      {label && <span className="ee-logo-text">Everyday Engineer Club</span>}
+      {label && <span className="ee-logo-text">Everyday Engineer</span>}
     </span>
   );
 

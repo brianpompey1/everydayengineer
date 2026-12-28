@@ -61,7 +61,7 @@ export default function CartView({ catalog, canceled, initialCode }: { catalog: 
       <div>
         <h1 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.01em' }}>Your cart</h1>
         {canceled && (
-          <div style={{ marginTop: 14, padding: '10px 14px', background: 'var(--ee-paper-2)', borderRadius: 6, fontSize: 14 }}>
+          <div style={{ marginTop: 14, padding: '10px 14px', background: 'var(--ee-surface)', borderRadius: 6, fontSize: 14 }}>
             Checkout was cancelled and you weren&apos;t charged. Your cart is still here.
           </div>
         )}
@@ -72,7 +72,7 @@ export default function CartView({ catalog, canceled, initialCode }: { catalog: 
                 <div style={{ fontWeight: 700 }}>{info?.product.name ?? 'No longer available'}</div>
                 {info?.detail && <div className="ee-small" style={{ marginTop: 2 }}>{info.detail}</div>}
                 {info && info.stock < line.quantity && (
-                  <div style={{ marginTop: 6, color: '#C0392B', fontSize: 13 }}>
+                  <div style={{ marginTop: 6, color: 'var(--ee-error)', fontSize: 13 }}>
                     {info.stock === 0 ? 'Sold out — please remove.' : `Only ${info.stock} left — please lower the quantity.`}
                   </div>
                 )}
@@ -102,7 +102,7 @@ export default function CartView({ catalog, canceled, initialCode }: { catalog: 
       </div>
 
       <div className="ee-card" style={{ padding: 24 }}>
-        <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>DELIVERY</div>
+        <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>DELIVERY</div>
         <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
           {([
             ['ship', 'Ship to me', `US only · ${usd(SHIPPING_CENTS)}`],
@@ -112,8 +112,8 @@ export default function CartView({ catalog, canceled, initialCode }: { catalog: 
               key={value}
               style={{
                 display: 'flex', gap: 12, alignItems: 'flex-start', padding: 14, borderRadius: 8, cursor: 'pointer',
-                border: fulfillment === value ? '1px solid var(--ee-navy-900)' : '1px solid var(--ee-line)',
-                background: fulfillment === value ? 'var(--ee-lavender)' : 'transparent',
+                border: fulfillment === value ? '1px solid var(--ee-panel)' : '1px solid var(--ee-line)',
+                background: fulfillment === value ? 'var(--ee-surface)' : 'transparent',
               }}
             >
               <input type="radio" name="fulfillment" checked={fulfillment === value} onChange={() => setFulfillment(value)} style={{ marginTop: 3 }} />
@@ -138,7 +138,7 @@ export default function CartView({ catalog, canceled, initialCode }: { catalog: 
         </div>
 
         {error && (
-          <div style={{ marginTop: 16, color: '#C0392B', fontSize: 13, padding: '10px 14px', background: 'rgba(192,57,43,0.08)', borderRadius: 4, lineHeight: 1.5 }}>
+          <div style={{ marginTop: 16, color: 'var(--ee-error)', fontSize: 13, padding: '10px 14px', background: 'rgba(240,135,122,0.12)', borderRadius: 4, lineHeight: 1.5 }}>
             {error}
           </div>
         )}
@@ -167,7 +167,7 @@ function CodeBox({ code, onChange }: { code: ShopCode | null; onChange: (c: Shop
 
   if (code) {
     return (
-      <div style={{ marginTop: 20, padding: '10px 14px', background: 'var(--ee-lavender)', borderRadius: 6, fontSize: 14, display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+      <div style={{ marginTop: 20, padding: '10px 14px', background: 'var(--ee-surface)', borderRadius: 6, fontSize: 14, display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}><strong>{code.code}</strong> applied</span>
         <button
           type="button"
@@ -207,7 +207,7 @@ function CodeBox({ code, onChange }: { code: ShopCode | null; onChange: (c: Shop
         />
         <button type="submit" className="ee-btn ee-btn-ghost" disabled={pending || !typed.trim()}>{pending ? 'Checking…' : 'Apply'}</button>
       </div>
-      {error && <div role="alert" style={{ marginTop: 8, color: '#C0392B', fontSize: 13 }}>{error}</div>}
+      {error && <div role="alert" style={{ marginTop: 8, color: 'var(--ee-error)', fontSize: 13 }}>{error}</div>}
     </form>
   );
 }

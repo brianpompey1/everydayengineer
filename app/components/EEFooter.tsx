@@ -6,6 +6,7 @@ const COLS = [
     title: 'Community',
     links: [
       { label: 'About', href: '/about' },
+      { label: 'Events', href: '/events' },
       { label: 'Shop', href: '/shop' },
       { label: 'Join free', href: '/signup' },
     ],
@@ -26,7 +27,7 @@ export default function EEFooter() {
     <footer className="ee-foot">
       <div className="ee-grid-footer-inner">
         <div>
-          <div style={{ color: 'var(--ee-paper)' }}>
+          <div style={{ color: 'var(--ee-ink)' }}>
             <EELogo />
           </div>
           <p
@@ -66,7 +67,7 @@ export default function EEFooter() {
 
         {COLS.map(({ title, links }) => (
           <div key={title}>
-            <div className="ee-mono" style={{ color: 'var(--ee-gold)', marginBottom: 18 }}>
+            <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 18 }}>
               {title}
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>

@@ -5,7 +5,7 @@ import EEFooter from '../components/EEFooter';
 
 export default function AboutPage() {
   return (
-    <div style={{ background: 'var(--ee-paper)' }}>
+    <div style={{ background: 'var(--ee-bg)' }}>
       <EENav />
 
       {/* Masthead */}
@@ -78,7 +78,7 @@ export default function AboutPage() {
       </section>
 
       {/* About the club */}
-      <section style={{ padding: '96px 56px', background: 'var(--ee-paper-2)' }}>
+      <section id="community" style={{ padding: '96px 56px', background: 'var(--ee-surface)', scrollMarginTop: 80 }}>
         <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
           <div className="ee-eyebrow">ABOUT EVERYDAY ENGINEER CLUB</div>
           <h2
@@ -115,7 +115,7 @@ export default function AboutPage() {
       <section
         style={{
           padding: '120px 56px',
-          background: 'var(--ee-navy-900)',
+          background: 'var(--ee-panel)',
           color: '#fff',
           textAlign: 'center',
         }}

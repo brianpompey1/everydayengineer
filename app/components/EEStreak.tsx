@@ -15,7 +15,7 @@ export default function EEStreak({ count, size = 48, max = 30 }: EEStreakProps) 
         <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--ee-line)" strokeWidth={3} fill="none" />
         <circle
           cx={size / 2} cy={size / 2} r={r}
-          stroke="var(--ee-gold)" strokeWidth={3} fill="none"
+          stroke="var(--ee-accent)" strokeWidth={3} fill="none"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - pct)}
           strokeLinecap="round"

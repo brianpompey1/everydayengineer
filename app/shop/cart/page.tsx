@@ -20,7 +20,7 @@ export default async function CartPage({ searchParams }: { searchParams: Promise
   const initialCode = code ? await findShopCode(code).catch(() => null) : null;
 
   return (
-    <div style={{ background: 'var(--ee-paper)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EENav />
       <div style={{ padding: '24px 56px 0' }} className="ee-shop-crumbs">
         <Link href="/shop" className="ee-mono" style={{ color: 'var(--ee-ink-2)' }}>← Keep shopping</Link>

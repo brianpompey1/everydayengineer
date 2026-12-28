@@ -44,13 +44,13 @@ export default async function ProfilePage() {
   ].filter((x): x is [string, string] => x !== null);
 
   return (
-    <div style={{ background: 'var(--ee-paper)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EEMemberNav />
 
       {/* Banner */}
-      <section style={{ position: 'relative', height: 240, overflow: 'hidden', background: 'var(--ee-lavender)' }}>
+      <section style={{ position: 'relative', height: 240, overflow: 'hidden', background: 'var(--ee-surface)' }}>
         <EEPhoto tone="court" label="" style={{ position: 'absolute', inset: 0, borderRadius: 0, opacity: 0.55 }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 0%, var(--ee-paper) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 0%, var(--ee-bg) 100%)' }} />
       </section>
 
       {/* Profile header */}
@@ -58,13 +58,13 @@ export default async function ProfilePage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 32, alignItems: 'flex-end', flexWrap: 'wrap' }}>
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={avatarUrl} alt={displayName} style={{ width: 168, height: 168, borderRadius: '50%', border: '6px solid var(--ee-paper)', objectFit: 'cover', flexShrink: 0 }} />
+            <img src={avatarUrl} alt={displayName} style={{ width: 168, height: 168, borderRadius: '50%', border: '6px solid var(--ee-bg)', objectFit: 'cover', flexShrink: 0 }} />
           ) : (
-            <EEPhoto tone="warm" label="" style={{ width: 168, height: 168, borderRadius: '50%', border: '6px solid var(--ee-paper)', flexShrink: 0 }} />
+            <EEPhoto tone="warm" label="" style={{ width: 168, height: 168, borderRadius: '50%', border: '6px solid var(--ee-bg)', flexShrink: 0 }} />
           )}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <span className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>
+              <span className="ee-mono" style={{ color: 'var(--ee-accent)' }}>
                 MEMBER · SINCE {formatSince(member.joined_at).toUpperCase()}
               </span>
             </div>
@@ -97,12 +97,12 @@ export default async function ProfilePage() {
               </p>
               {member.discipline && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 20 }}>
-                  <span className="ee-tag" style={{ background: 'var(--ee-navy-900)', color: '#fff' }}>{member.discipline}</span>
+                  <span className="ee-tag" style={{ background: 'var(--ee-panel)', color: '#fff' }}>{member.discipline}</span>
                 </div>
               )}
             </div>
           ) : (
-            <div style={{ padding: 32, background: 'var(--ee-lavender)', borderRadius: 10, border: '1px dashed var(--ee-line)' }}>
+            <div style={{ padding: 32, background: 'var(--ee-surface)', borderRadius: 10, border: '1px dashed var(--ee-line)' }}>
               <div className="ee-eyebrow">COMPLETE YOUR PROFILE</div>
               <h3 style={{ marginTop: 12, fontSize: 20, fontWeight: 700 }}>Tell the Field who you are.</h3>
               <p className="ee-body" style={{ marginTop: 8, fontSize: 15 }}>
@@ -116,11 +116,11 @@ export default async function ProfilePage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {/* Links */}
           <div className="ee-card" style={{ padding: 24 }}>
-            <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>ELSEWHERE</div>
+            <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>ELSEWHERE</div>
             <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
               {links.length > 0 ? (
                 links.map(([label, val]) => (
-                  <a key={label} href={val} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', background: 'var(--ee-lavender)', borderRadius: 6, fontSize: 14 }}>
+                  <a key={label} href={val} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', background: 'var(--ee-surface)', borderRadius: 6, fontSize: 14 }}>
                     <span><strong>{label}</strong></span>
                     <Icon d={EXT} />
                   </a>
@@ -132,8 +132,8 @@ export default async function ProfilePage() {
           </div>
 
           {/* Member card */}
-          <div style={{ background: 'var(--ee-navy-900)', color: '#fff', borderRadius: 10, padding: 24 }}>
-            <div className="ee-mono" style={{ color: 'var(--ee-gold)' }}>EE MEMBER</div>
+          <div style={{ background: 'var(--ee-panel)', color: '#fff', borderRadius: 10, padding: 24 }}>
+            <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>EE MEMBER</div>
             <h3 style={{ marginTop: 14, color: '#fff', fontWeight: 700, fontSize: 18 }}>{displayName}</h3>
             <div className="ee-small" style={{ color: 'rgba(255,255,255,0.6)', marginTop: 4 }}>
               Free member · Since {formatSince(member.joined_at)}

@@ -19,8 +19,8 @@ export default function ProductCard({ product, available }: { product: Product; 
             style={{
               position: 'absolute', top: 12, left: 12, padding: '4px 10px', borderRadius: 4,
               fontFamily: 'var(--ee-mono)', fontSize: 9, letterSpacing: '0.16em',
-              background: available ? 'var(--ee-gold)' : 'var(--ee-navy-900)',
-              color: available ? 'var(--ee-navy-900)' : '#fff',
+              background: available ? 'var(--ee-accent)' : 'var(--ee-panel)',
+              color: available ? 'var(--ee-panel)' : '#fff',
             }}
           >
             {available ? 'SAVE $15' : 'SOLD OUT'}

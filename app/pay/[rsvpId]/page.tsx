@@ -39,7 +39,7 @@ export default async function PayPage({
   const finalizing = Boolean(paid) && state.kind === 'ready';
 
   return (
-    <div style={{ background: 'var(--ee-paper)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EENav />
 
       <section className="ee-section" style={{ display: 'flex', justifyContent: 'center' }}>
@@ -167,7 +167,7 @@ export default async function PayPage({
 }
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>{children}</div>;
+  return <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>{children}</div>;
 }
 
 function Title({ children }: { children: React.ReactNode }) {
@@ -180,7 +180,7 @@ function Contact() {
 
 function Details({ rows }: { rows: [string, string][] }) {
   return (
-    <div style={{ marginTop: 20, padding: 18, background: 'var(--ee-lavender)', borderRadius: 8, display: 'grid', gap: 8, fontSize: 14 }}>
+    <div style={{ marginTop: 20, padding: 18, background: 'var(--ee-surface)', borderRadius: 8, display: 'grid', gap: 8, fontSize: 14 }}>
       {rows.map(([label, value]) => (
         <div key={label} style={{ display: 'grid', gridTemplateColumns: '80px 1fr', gap: 12 }}>
           <span className="ee-mono" style={{ fontSize: 10, paddingTop: 3 }}>{label}</span>
@@ -196,8 +196,8 @@ function Note({ children, tone }: { children: React.ReactNode; tone?: 'error' })
     <div
       style={{
         marginTop: 16, padding: '10px 14px', borderRadius: 4, fontSize: 13, lineHeight: 1.5,
-        color: tone === 'error' ? '#C0392B' : 'var(--ee-ink-2)',
-        background: tone === 'error' ? 'rgba(192,57,43,0.08)' : 'var(--ee-paper-2)',
+        color: tone === 'error' ? 'var(--ee-error)' : 'var(--ee-ink-2)',
+        background: tone === 'error' ? 'rgba(240,135,122,0.12)' : 'var(--ee-surface)',
       }}
     >
       {children}

@@ -6,8 +6,9 @@ import { useUser } from '@clerk/nextjs';
 import EELogo from './EELogo';
 
 const LINKS = [
-  { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
+  { href: '/events', label: 'Events' },
+  { href: '/about#community', label: 'Community' },
   { href: '/shop', label: 'Shop' },
 ];
 
@@ -28,7 +29,7 @@ export default function EENav() {
               style={{
                 color: active ? 'var(--ee-ink)' : 'inherit',
                 fontWeight: active ? 600 : 500,
-                borderBottom: active ? '2px solid var(--ee-gold)' : '2px solid transparent',
+                borderBottom: active ? '2px solid var(--ee-accent)' : '2px solid transparent',
                 paddingBottom: 4,
                 transition: 'color 120ms ease',
               }}

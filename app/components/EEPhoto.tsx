@@ -1,13 +1,13 @@
 import React from 'react';
 
-type Tone = 'cool' | 'warm' | 'dark' | 'paper' | 'gold' | 'court';
+type Tone = 'cool' | 'warm' | 'dark' | 'paper' | 'steel' | 'court';
 
 const TONE_CLASS: Record<Tone, string> = {
   cool: 'ee-photo',
   warm: 'ee-photo ee-photo-warm',
   dark: 'ee-photo ee-photo-dark',
   paper: 'ee-photo ee-photo-paper',
-  gold: 'ee-photo ee-photo-gold',
+  steel: 'ee-photo ee-photo-steel',
   court: 'ee-photo ee-photo-court',
 };
 

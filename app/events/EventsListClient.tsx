@@ -17,14 +17,14 @@ function Icon({ d, size = 14 }: { d: string; size?: number }) {
   );
 }
 
-const TONES = ['court', 'dark', 'warm', 'paper', 'cool', 'gold'] as const;
+const TONES = ['court', 'dark', 'warm', 'paper', 'cool', 'steel'] as const;
 
 /** Reflects the member's real RSVP state; clicking through opens the event. */
 function RsvpBadge({ status, full }: { status: string | null; full: boolean }) {
   if (status === 'approved')
-    return <span className="ee-tag ee-tag-gold">Going ✓</span>;
+    return <span className="ee-tag ee-tag-accent">Going ✓</span>;
   if (status === 'pending')
-    return <span className="ee-tag" style={{ background: 'var(--ee-lavender-2)' }}>Requested</span>;
+    return <span className="ee-tag" style={{ background: 'var(--ee-surface-2)' }}>Requested</span>;
   if (status === 'waitlisted')
     return <span className="ee-tag" style={{ background: 'transparent', border: '1px solid var(--ee-line)' }}>Waitlisted</span>;
   if (status === 'declined')
@@ -96,7 +96,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
 
       {events.length === 0 ? (
         <section style={{ padding: '0 56px 96px' }}>
-          <div style={{ padding: 48, textAlign: 'center', background: 'var(--ee-lavender)', borderRadius: 12 }}>
+          <div style={{ padding: 48, textAlign: 'center', background: 'var(--ee-surface)', borderRadius: 12 }}>
             <h3 style={{ fontSize: 20, fontWeight: 700 }}>No events yet.</h3>
             <p className="ee-body" style={{ marginTop: 8 }}>Check back soon — events are added regularly.</p>
           </div>
@@ -108,10 +108,10 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
       ) : (
         <>
           {/* Filter strip */}
-          <section style={{ padding: '16px 56px', borderTop: '1px solid var(--ee-line)', borderBottom: '1px solid var(--ee-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, position: 'sticky', top: 80, background: 'var(--ee-paper)', zIndex: 10 }}>
+          <section style={{ padding: '16px 56px', borderTop: '1px solid var(--ee-line)', borderBottom: '1px solid var(--ee-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, position: 'sticky', top: 80, background: 'var(--ee-bg)', zIndex: 10 }}>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {categories.map((c) => (
-                <button key={c} onClick={() => setActiveCategory(c)} className="ee-tag" style={{ background: activeCategory === c ? 'var(--ee-navy-900)' : 'var(--ee-lavender-2)', color: activeCategory === c ? 'var(--ee-paper)' : 'var(--ee-ink-2)', padding: '8px 14px', cursor: 'pointer', border: 'none' }}>
+                <button key={c} onClick={() => setActiveCategory(c)} className="ee-tag" style={{ background: activeCategory === c ? 'var(--ee-panel)' : 'var(--ee-surface-2)', color: activeCategory === c ? 'var(--ee-ink)' : 'var(--ee-ink-2)', padding: '8px 14px', cursor: 'pointer', border: 'none' }}>
                   {c}
                 </button>
               ))}
@@ -125,7 +125,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
                   value={activeState}
                   onChange={(e) => setActiveState(e.target.value)}
                   className="ee-mono"
-                  style={{ border: '1px solid var(--ee-line)', borderRadius: 6, padding: '6px 10px', background: 'var(--ee-paper)', cursor: 'pointer', color: 'var(--ee-ink-2)' }}
+                  style={{ border: '1px solid var(--ee-line)', borderRadius: 6, padding: '6px 10px', background: 'var(--ee-bg)', cursor: 'pointer', color: 'var(--ee-ink-2)' }}
                 >
                   <option value="All">All states</option>
                   {states.map((s) => (
@@ -136,7 +136,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
                   value={activeUniversity}
                   onChange={(e) => setActiveUniversity(e.target.value)}
                   className="ee-mono"
-                  style={{ border: '1px solid var(--ee-line)', borderRadius: 6, padding: '6px 10px', background: 'var(--ee-paper)', cursor: 'pointer', color: 'var(--ee-ink-2)' }}
+                  style={{ border: '1px solid var(--ee-line)', borderRadius: 6, padding: '6px 10px', background: 'var(--ee-bg)', cursor: 'pointer', color: 'var(--ee-ink-2)' }}
                 >
                   <option value="All">All universities</option>
                   {universities.map((u) => (
@@ -150,12 +150,12 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
           {/* Featured event */}
           {activeCategory === 'All' && activeState === 'All' && activeUniversity === 'All' && featured && (
             <section style={{ padding: '40px 56px 24px' }}>
-              <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)', marginBottom: 14 }}>FEATURED · UP NEXT</div>
-              <Link href={`/events/${featured.id}`} className="ee-featured-grid ee-card-hover" style={{ background: 'var(--ee-paper)', border: '1px solid var(--ee-line)', borderRadius: 12, overflow: 'hidden' }}>
+              <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 14 }}>FEATURED · UP NEXT</div>
+              <Link href={`/events/${featured.id}`} className="ee-featured-grid ee-card-hover" style={{ background: 'var(--ee-bg)', border: '1px solid var(--ee-line)', borderRadius: 12, overflow: 'hidden' }}>
                 <EEPhoto tone="warm" src={featured.coverImage} alt={featured.title} label={featured.coverImage ? '' : (featured.category ?? '').toUpperCase()} style={{ aspectRatio: '5/3', borderRadius: 0 }} />
                 <div style={{ padding: 36, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <span className="ee-tag ee-tag-gold">
+                    <span className="ee-tag ee-tag-accent">
                       {formatET(featured.eventDate, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).toUpperCase()}
                     </span>
                     <h2 style={{ marginTop: 18, fontSize: 30, fontWeight: 800, letterSpacing: '-0.01em' }}>{featured.title}</h2>
@@ -177,7 +177,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
 
           {/* Event list */}
           <section style={{ padding: '16px 56px 96px' }}>
-            <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)', marginBottom: 16 }}>UPCOMING</div>
+            <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 16 }}>UPCOMING</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {filtered.map((e, i) => {
                 const date = new Date(e.eventDate);
@@ -190,7 +190,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
                     className="ee-card ee-card-hover ee-event-row"
                   >
                     <div className="ee-event-date" style={{ textAlign: 'center', borderRight: '1px solid var(--ee-line)', paddingRight: 14 }}>
-                      <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>{formatET(date, { month: 'short' }).toUpperCase()}</div>
+                      <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>{formatET(date, { month: 'short' }).toUpperCase()}</div>
                       <div style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1 }}>{etDateParts(date).day}</div>
                       <div className="ee-small" style={{ fontSize: 10, marginTop: 4 }}>{formatET(date, { weekday: 'short' }).toUpperCase()}</div>
                     </div>
@@ -198,7 +198,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
                     <div className="ee-event-info">
                       {e.category && (
                         <div style={{ marginBottom: 6 }}>
-                          <span className="ee-tag" style={{ background: 'var(--ee-lavender-2)', fontSize: 10 }}>{e.category}</span>
+                          <span className="ee-tag" style={{ background: 'var(--ee-surface-2)', fontSize: 10 }}>{e.category}</span>
                         </div>
                       )}
                       <div style={{ fontWeight: 700, fontSize: 16 }}>{e.title}</div>
@@ -211,11 +211,11 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
                         <>
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginBottom: 6, gap: 8 }}>
                             <span className="ee-mono" style={{ fontSize: 10 }}>{e.going} / {e.capacity}</span>
-                            {almostFull && <span className="ee-mono" style={{ color: 'var(--ee-gold-deep)', fontSize: 10 }}>ALMOST FULL</span>}
+                            {almostFull && <span className="ee-mono" style={{ color: 'var(--ee-accent)', fontSize: 10 }}>ALMOST FULL</span>}
                             {full && <span className="ee-mono" style={{ color: 'var(--ee-ink-3)', fontSize: 10 }}>FULL</span>}
                           </div>
-                          <div style={{ height: 4, background: 'var(--ee-lavender-2)', borderRadius: 2, overflow: 'hidden' }}>
-                            <div style={{ width: `${Math.min((e.going / e.capacity) * 100, 100)}%`, height: '100%', background: full ? 'var(--ee-ink-3)' : 'var(--ee-gold)' }} />
+                          <div style={{ height: 4, background: 'var(--ee-surface-2)', borderRadius: 2, overflow: 'hidden' }}>
+                            <div style={{ width: `${Math.min((e.going / e.capacity) * 100, 100)}%`, height: '100%', background: full ? 'var(--ee-ink-3)' : 'var(--ee-accent)' }} />
                           </div>
                         </>
                       ) : (

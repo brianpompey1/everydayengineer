@@ -84,14 +84,14 @@ export default function EventsCalendar({ events }: { events: EventListItem[] }) 
           <button
             onClick={() => setCursor(new Date(year, month - 1, 1))}
             aria-label="Previous month"
-            style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid var(--ee-line)', background: 'var(--ee-paper)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+            style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid var(--ee-line)', background: 'var(--ee-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
           >
             <Icon d={CHEV_L} size={16} />
           </button>
           <button
             onClick={() => setCursor(new Date(year, month + 1, 1))}
             aria-label="Next month"
-            style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid var(--ee-line)', background: 'var(--ee-paper)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+            style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid var(--ee-line)', background: 'var(--ee-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
           >
             <Icon d={CHEV_R} size={16} />
           </button>
@@ -101,7 +101,7 @@ export default function EventsCalendar({ events }: { events: EventListItem[] }) 
       {/* Weekday header */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 1, background: 'var(--ee-line)', border: '1px solid var(--ee-line)', borderBottom: 'none' }}>
         {WEEKDAYS.map((w) => (
-          <div key={w} className="ee-mono" style={{ background: 'var(--ee-paper)', padding: '10px 12px', textAlign: 'center', fontSize: 10, color: 'var(--ee-ink-3)' }}>
+          <div key={w} className="ee-mono" style={{ background: 'var(--ee-bg)', padding: '10px 12px', textAlign: 'center', fontSize: 10, color: 'var(--ee-ink-3)' }}>
             {w}
           </div>
         ))}
@@ -117,7 +117,7 @@ export default function EventsCalendar({ events }: { events: EventListItem[] }) 
             <div
               key={i}
               style={{
-                background: 'var(--ee-paper)',
+                background: 'var(--ee-bg)',
                 minHeight: 100,
                 padding: 8,
                 opacity: inMonth ? 1 : 0.4,
@@ -132,8 +132,8 @@ export default function EventsCalendar({ events }: { events: EventListItem[] }) 
                   fontSize: 11,
                   width: 22, height: 22, borderRadius: '50%',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  background: isToday(date) ? 'var(--ee-gold)' : 'transparent',
-                  color: isToday(date) ? 'var(--ee-navy-900)' : 'var(--ee-ink-3)',
+                  background: isToday(date) ? 'var(--ee-accent)' : 'transparent',
+                  color: isToday(date) ? 'var(--ee-panel)' : 'var(--ee-ink-3)',
                 }}
               >
                 {date.getDate()}
@@ -148,7 +148,7 @@ export default function EventsCalendar({ events }: { events: EventListItem[] }) 
                       display: 'block',
                       fontSize: 10,
                       padding: '3px 6px',
-                      background: 'var(--ee-lavender-2)',
+                      background: 'var(--ee-surface-2)',
                       color: 'var(--ee-ink-2)',
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',

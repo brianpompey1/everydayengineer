@@ -52,7 +52,7 @@ export default function ProductView({ product, catalog, email }: { product: Prod
       <div style={{ fontSize: 22, fontWeight: 700, marginTop: 10 }}>{usd(product.price_cents)}</div>
       {product.description && <Description text={product.description} />}
       {allSoldOut && !soldOutPick && (
-        <div style={{ marginTop: 18, padding: '12px 14px', background: 'var(--ee-paper-2)', borderRadius: 6, fontSize: 14 }}>
+        <div style={{ marginTop: 18, padding: '12px 14px', background: 'var(--ee-surface)', borderRadius: 6, fontSize: 14 }}>
           <strong>Sold out.</strong> {oneSize ? '' : 'Choose your size '}to get an email when it&apos;s back.
         </div>
       )}
@@ -73,8 +73,8 @@ export default function ProductView({ product, catalog, email }: { product: Prod
                   aria-pressed={selected}
                   style={{
                     minWidth: 56, padding: '12px 14px', borderRadius: 6, cursor: 'pointer', fontWeight: 600, fontSize: 14,
-                    border: selected ? '1px solid var(--ee-navy-900)' : '1px solid var(--ee-line)',
-                    background: selected ? 'var(--ee-navy-900)' : 'var(--ee-paper)',
+                    border: selected ? '1px solid var(--ee-panel)' : '1px solid var(--ee-line)',
+                    background: selected ? 'var(--ee-panel)' : 'var(--ee-bg)',
                     color: selected ? '#fff' : out ? 'var(--ee-ink-3)' : 'var(--ee-ink)',
                     textDecoration: out ? 'line-through' : 'none',
                   }}
@@ -85,7 +85,7 @@ export default function ProductView({ product, catalog, email }: { product: Prod
             })}
           </div>
           {chosenVariant && chosenVariant.stock > 0 && chosenVariant.stock <= 3 && (
-            <div className="ee-small" style={{ marginTop: 10, color: 'var(--ee-gold-deep)' }}>Only {chosenVariant.stock} left</div>
+            <div className="ee-small" style={{ marginTop: 10, color: 'var(--ee-accent)' }}>Only {chosenVariant.stock} left</div>
           )}
         </div>
       )}
@@ -136,7 +136,7 @@ export default function ProductView({ product, catalog, email }: { product: Prod
             {ready ? `Add to cart — ${usd(product.price_cents * qty)}` : isSet ? 'Choose your sizes' : 'Choose a size'}
           </button>
           {added && (
-            <div style={{ marginTop: 14, padding: '12px 14px', background: 'var(--ee-lavender)', borderRadius: 6, fontSize: 14, display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+            <div style={{ marginTop: 14, padding: '12px 14px', background: 'var(--ee-surface)', borderRadius: 6, fontSize: 14, display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               <span>Added to your cart.</span>
               <Link href="/shop/cart" style={{ fontWeight: 700, borderBottom: '1px solid currentColor' }}>View cart →</Link>
             </div>
@@ -158,7 +158,7 @@ function NotifyForm({ variantId, label, email: initial }: { variantId: string; l
 
   if (state.done) {
     return (
-      <div style={{ marginTop: 24, padding: 16, background: 'var(--ee-lavender)', borderRadius: 8, fontSize: 14, lineHeight: 1.5 }}>
+      <div style={{ marginTop: 24, padding: 16, background: 'var(--ee-surface)', borderRadius: 8, fontSize: 14, lineHeight: 1.5 }}>
         You&apos;re on the list. We&apos;ll email <strong>{email}</strong> once when the {label} is back.
       </div>
     );
@@ -188,7 +188,7 @@ function NotifyForm({ variantId, label, email: initial }: { variantId: string; l
         />
         <button type="submit" className="ee-btn ee-btn-dark" disabled={pending}>{pending ? 'Saving…' : 'Notify me'}</button>
       </div>
-      {state.error && <div style={{ marginTop: 10, color: '#C0392B', fontSize: 13 }}>{state.error}</div>}
+      {state.error && <div style={{ marginTop: 10, color: 'var(--ee-error)', fontSize: 13 }}>{state.error}</div>}
     </form>
   );
 }

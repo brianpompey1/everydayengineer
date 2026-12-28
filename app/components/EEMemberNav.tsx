@@ -73,7 +73,7 @@ export default function EEMemberNav() {
               style={{
                 color: active ? 'var(--ee-ink)' : 'inherit',
                 fontWeight: active ? 600 : 500,
-                borderBottom: active ? '2px solid var(--ee-gold)' : '2px solid transparent',
+                borderBottom: active ? '2px solid var(--ee-accent)' : '2px solid transparent',
                 paddingBottom: 4,
               }}
             >
@@ -90,7 +90,7 @@ export default function EEMemberNav() {
         <button
           style={{
             width: 36, height: 36, borderRadius: '50%',
-            background: 'var(--ee-lavender-2)', border: 'none',
+            background: 'var(--ee-surface-2)', border: 'none',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             color: 'var(--ee-ink-3)', cursor: 'pointer',
           }}
@@ -113,14 +113,14 @@ export default function EEMemberNav() {
                 alt={user.fullName ?? 'Profile'}
                 style={{
                   width: 36, height: 36, borderRadius: '50%', objectFit: 'cover',
-                  border: pathname === '/profile' ? '2px solid var(--ee-gold)' : '2px solid transparent',
+                  border: pathname === '/profile' ? '2px solid var(--ee-accent)' : '2px solid transparent',
                 }}
               />
             ) : (
               <span style={{
                 width: 36, height: 36, borderRadius: '50%', display: 'block',
-                background: 'repeating-linear-gradient(45deg, rgba(184,140,14,0.12) 0, rgba(184,140,14,0.12) 1px, transparent 1px, transparent 6px), linear-gradient(135deg, #E8DCC0 0%, #C9B88A 100%)',
-                border: pathname === '/profile' ? '2px solid var(--ee-gold)' : '2px solid transparent',
+                background: 'repeating-linear-gradient(45deg, rgba(157,179,196,0.12) 0, rgba(157,179,196,0.12) 1px, transparent 1px, transparent 6px), linear-gradient(135deg, #607C91 0%, #24384D 100%)',
+                border: pathname === '/profile' ? '2px solid var(--ee-accent)' : '2px solid transparent',
               }} />
             )}
           </button>
@@ -129,7 +129,7 @@ export default function EEMemberNav() {
             <div
               style={{
                 position: 'absolute', top: 48, right: 0, minWidth: 180,
-                background: 'var(--ee-paper)', border: '1px solid var(--ee-line)',
+                background: 'var(--ee-bg)', border: '1px solid var(--ee-line)',
                 borderRadius: 8, boxShadow: 'var(--ee-shadow-md)', overflow: 'hidden', zIndex: 50,
               }}
             >

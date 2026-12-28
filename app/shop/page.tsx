@@ -19,7 +19,7 @@ export default async function ShopPage() {
     .sort((a, b) => Number(b.available) - Number(a.available));
 
   return (
-    <div style={{ background: 'var(--ee-paper)' }}>
+    <div style={{ background: 'var(--ee-bg)' }}>
       <EENav />
 
       <section className="ee-shop-head">

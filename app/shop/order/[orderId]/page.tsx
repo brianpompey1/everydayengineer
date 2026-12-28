@@ -28,7 +28,7 @@ export default async function OrderPage({
   const finalizing = order?.status === 'pending' && Boolean(paid);
 
   return (
-    <div style={{ background: 'var(--ee-paper)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EENav />
       <section className="ee-section" style={{ display: 'flex', justifyContent: 'center' }}>
         <div className="ee-card" style={{ width: '100%', maxWidth: 560, padding: 36 }}>
@@ -61,7 +61,7 @@ export default async function OrderPage({
           {order && confirmed && data && (
             <>
               <ClearCart />
-              <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>ORDER #{order.id.slice(0, 8).toUpperCase()}</div>
+              <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>ORDER #{order.id.slice(0, 8).toUpperCase()}</div>
               <h1 style={{ marginTop: 12, fontSize: 28, fontWeight: 800 }}>
                 {order.status === 'shipped' ? 'Your order has shipped.' : order.status === 'picked_up' ? 'Order picked up.' : 'Thanks for your order! ✓'}
               </h1>
@@ -72,7 +72,7 @@ export default async function OrderPage({
                 {order.email && <>A receipt is on its way to <strong>{order.email}</strong>.</>}
               </p>
 
-              <div style={{ marginTop: 20, padding: 18, background: 'var(--ee-lavender)', borderRadius: 8, display: 'grid', gap: 8, fontSize: 14 }}>
+              <div style={{ marginTop: 20, padding: 18, background: 'var(--ee-surface)', borderRadius: 8, display: 'grid', gap: 8, fontSize: 14 }}>
                 {data.items.map((i, n) => (
                   <div key={n} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                     <span>{i.name}{i.detail ? ` (${i.detail})` : ''} × {i.quantity}</span>

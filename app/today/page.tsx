@@ -8,7 +8,7 @@ import { getOrCreateMember, isProfileComplete } from '@/lib/members';
 import { getPublishedEvents } from '@/lib/events';
 import { formatET } from '@/lib/datetime';
 
-const TONES = ['court', 'dark', 'warm', 'paper', 'cool', 'gold'] as const;
+const TONES = ['court', 'dark', 'warm', 'paper', 'cool', 'steel'] as const;
 
 const CAL = 'M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM8 3v4M16 3v4';
 const ARROW = 'M5 12h14M13 6l6 6-6 6';
@@ -48,12 +48,12 @@ export default async function TodayPage() {
   const showProfilePrompt = !isProfileComplete(member);
 
   return (
-    <div style={{ background: 'var(--ee-paper)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EEMemberNav />
 
       {/* Hero greeting */}
       <section className="ee-section" style={{ paddingBottom: 56 }}>
-        <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>{getDateString()}</div>
+        <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>{getDateString()}</div>
         <h1 className="ee-h2" style={{ marginTop: 12 }}>{getGreeting()}, {firstName}.</h1>
         <p className="ee-body" style={{ marginTop: 12, fontSize: 17, maxWidth: 560 }}>
           Welcome to the Field. Check what's coming up, RSVP to events, and connect with the community.
@@ -71,7 +71,7 @@ export default async function TodayPage() {
         </div>
 
         {events.length === 0 ? (
-          <div style={{ padding: 32, background: 'var(--ee-lavender)', borderRadius: 10, textAlign: 'center' }}>
+          <div style={{ padding: 32, background: 'var(--ee-surface)', borderRadius: 10, textAlign: 'center' }}>
             <p className="ee-body">No events yet. Check back soon.</p>
           </div>
         ) : (
@@ -88,7 +88,7 @@ export default async function TodayPage() {
                     gap: 24,
                     padding: '20px 24px',
                     alignItems: 'center',
-                    background: 'var(--ee-paper)',
+                    background: 'var(--ee-bg)',
                     border: '1px solid var(--ee-line)',
                     borderRadius: 10,
                   }}
@@ -97,7 +97,7 @@ export default async function TodayPage() {
                   <EEPhoto tone={TONES[i % TONES.length]} label="" style={{ aspectRatio: '1/1', borderRadius: 6 }} />
                   <div>
                     {e.category && (
-                      <span className="ee-tag" style={{ background: 'var(--ee-lavender-2)', fontSize: 10, marginBottom: 8, display: 'inline-flex' }}>{e.category}</span>
+                      <span className="ee-tag" style={{ background: 'var(--ee-surface-2)', fontSize: 10, marginBottom: 8, display: 'inline-flex' }}>{e.category}</span>
                     )}
                     <div style={{ fontWeight: 700, fontSize: 16 }}>{e.title}</div>
                     <div className="ee-small" style={{ marginTop: 4, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -120,9 +120,9 @@ export default async function TodayPage() {
       {/* Profile prompt — only shown if profile is incomplete */}
       {showProfilePrompt && (
         <section style={{ padding: '0 56px 96px' }}>
-          <div style={{ background: 'var(--ee-navy-900)', borderRadius: 12, padding: '40px 48px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 32, alignItems: 'center' }}>
+          <div style={{ background: 'var(--ee-panel)', borderRadius: 12, padding: '40px 48px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 32, alignItems: 'center' }}>
             <div>
-              <div className="ee-mono" style={{ color: 'var(--ee-gold)' }}>YOUR PROFILE</div>
+              <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>YOUR PROFILE</div>
               <h3 style={{ marginTop: 12, color: '#fff', fontWeight: 700, fontSize: 22 }}>Introduce yourself to the Field.</h3>
               <p style={{ marginTop: 8, color: 'rgba(255,255,255,0.7)', fontSize: 15, lineHeight: 1.55 }}>
                 Add your bio, discipline, and links so other members know who you are.

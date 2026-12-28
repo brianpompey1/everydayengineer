@@ -147,8 +147,8 @@ export default function SignInPage() {
 
   return (
     <div style={{
-      background: 'var(--ee-navy-950)',
-      color: 'var(--ee-paper)',
+      background: 'var(--ee-bg-deep)',
+      color: 'var(--ee-ink)',
       position: 'relative',
       overflow: 'hidden',
       minHeight: '100vh',
@@ -180,7 +180,7 @@ export default function SignInPage() {
         {/* Left — manifesto */}
         <div className="ee-signin-manifesto" style={{ padding: '80px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
-            <div className="ee-mono" style={{ color: 'var(--ee-gold)' }}>§ AUTHENTICATE</div>
+            <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>§ AUTHENTICATE</div>
             <h1 style={{
               fontFamily: 'var(--ee-display)',
               fontStyle: 'italic',
@@ -201,8 +201,8 @@ export default function SignInPage() {
         </div>
 
         {/* Right — form */}
-        <div className="ee-signin-form" style={{ background: 'var(--ee-paper)', color: 'var(--ee-ink)', padding: '80px 64px', position: 'relative' }}>
-          <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>
+        <div className="ee-signin-form" style={{ background: 'var(--ee-bg)', color: 'var(--ee-ink)', padding: '80px 64px', position: 'relative' }}>
+          <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>
             {step === 'second-factor' ? 'VERIFICATION' : 'CREDENTIALS'}
           </div>
           <h2 style={{ fontFamily: 'var(--ee-display)', fontStyle: 'italic', fontSize: 56, fontWeight: 400, margin: '16px 0 32px', letterSpacing: '-0.02em' }}>
@@ -210,7 +210,7 @@ export default function SignInPage() {
           </h2>
 
           {authBlocked && step === 'credentials' && (
-            <div style={{ marginBottom: 24, padding: '14px 16px', background: 'rgba(184,140,14,0.12)', border: '1px solid var(--ee-gold-deep)', borderRadius: 6, fontSize: 13, lineHeight: 1.5, color: 'var(--ee-ink-2)' }}>
+            <div style={{ marginBottom: 24, padding: '14px 16px', background: 'rgba(157,179,196,0.12)', border: '1px solid var(--ee-accent)', borderRadius: 6, fontSize: 13, lineHeight: 1.5, color: 'var(--ee-ink-2)' }}>
               <strong style={{ color: 'var(--ee-ink)' }}>Sign-in didn&apos;t load.</strong> This is usually an ad blocker or
               privacy extension blocking our authentication provider. Try disabling it for this
               site, using a private window, or a different browser.
@@ -233,7 +233,7 @@ export default function SignInPage() {
                 </div>
 
                 {error && (
-                  <div style={{ color: '#C0392B', fontSize: 13, padding: '10px 14px', background: 'rgba(192,57,43,0.08)', borderRadius: 4 }}>
+                  <div style={{ color: 'var(--ee-error)', fontSize: 13, padding: '10px 14px', background: 'rgba(240,135,122,0.12)', borderRadius: 4 }}>
                     {error}
                   </div>
                 )}
@@ -256,7 +256,7 @@ export default function SignInPage() {
                 </p>
 
                 {availableFactors.length === 0 && (
-                  <div style={{ padding: '12px 14px', background: 'rgba(184,140,14,0.12)', border: '1px solid var(--ee-gold-deep)', borderRadius: 6, fontSize: 13, lineHeight: 1.5, color: 'var(--ee-ink-2)' }}>
+                  <div style={{ padding: '12px 14px', background: 'rgba(157,179,196,0.12)', border: '1px solid var(--ee-accent)', borderRadius: 6, fontSize: 13, lineHeight: 1.5, color: 'var(--ee-ink-2)' }}>
                     This account requires two-factor authentication, but no authenticator app or
                     phone is enrolled — only a backup code will work. If you don&apos;t have one,
                     an admin can reset two-factor for your account.
@@ -267,19 +267,19 @@ export default function SignInPage() {
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     {availableFactors.includes('totp') && (
                       <button type="button" onClick={() => { setSecondFactorStrategy('totp'); setCode(''); setError(''); }}
-                        className="ee-tag" style={{ cursor: 'pointer', border: 'none', background: secondFactorStrategy === 'totp' ? 'var(--ee-navy-900)' : 'var(--ee-lavender-2)', color: secondFactorStrategy === 'totp' ? 'var(--ee-paper)' : 'var(--ee-ink-2)' }}>
+                        className="ee-tag" style={{ cursor: 'pointer', border: 'none', background: secondFactorStrategy === 'totp' ? 'var(--ee-panel)' : 'var(--ee-surface-2)', color: secondFactorStrategy === 'totp' ? 'var(--ee-ink)' : 'var(--ee-ink-2)' }}>
                         Authenticator app
                       </button>
                     )}
                     {availableFactors.includes('phone_code') && (
                       <button type="button" onClick={async () => { await signIn?.prepareSecondFactor({ strategy: 'phone_code' }); setSecondFactorStrategy('phone_code'); setCode(''); setError(''); }}
-                        className="ee-tag" style={{ cursor: 'pointer', border: 'none', background: secondFactorStrategy === 'phone_code' ? 'var(--ee-navy-900)' : 'var(--ee-lavender-2)', color: secondFactorStrategy === 'phone_code' ? 'var(--ee-paper)' : 'var(--ee-ink-2)' }}>
+                        className="ee-tag" style={{ cursor: 'pointer', border: 'none', background: secondFactorStrategy === 'phone_code' ? 'var(--ee-panel)' : 'var(--ee-surface-2)', color: secondFactorStrategy === 'phone_code' ? 'var(--ee-ink)' : 'var(--ee-ink-2)' }}>
                         Text me a code
                       </button>
                     )}
                     {availableFactors.includes('email_code') && (
                       <button type="button" onClick={async () => { await signIn?.prepareSecondFactor({ strategy: 'email_code' }); setSecondFactorStrategy('email_code'); setCode(''); setError(''); }}
-                        className="ee-tag" style={{ cursor: 'pointer', border: 'none', background: secondFactorStrategy === 'email_code' ? 'var(--ee-navy-900)' : 'var(--ee-lavender-2)', color: secondFactorStrategy === 'email_code' ? 'var(--ee-paper)' : 'var(--ee-ink-2)' }}>
+                        className="ee-tag" style={{ cursor: 'pointer', border: 'none', background: secondFactorStrategy === 'email_code' ? 'var(--ee-panel)' : 'var(--ee-surface-2)', color: secondFactorStrategy === 'email_code' ? 'var(--ee-ink)' : 'var(--ee-ink-2)' }}>
                         Email me a code
                       </button>
                     )}
@@ -302,7 +302,7 @@ export default function SignInPage() {
                 </div>
 
                 {error && (
-                  <div style={{ color: '#C0392B', fontSize: 13, padding: '10px 14px', background: 'rgba(192,57,43,0.08)', borderRadius: 4 }}>
+                  <div style={{ color: 'var(--ee-error)', fontSize: 13, padding: '10px 14px', background: 'rgba(240,135,122,0.12)', borderRadius: 4 }}>
                     {error}
                   </div>
                 )}

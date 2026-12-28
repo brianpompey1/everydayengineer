@@ -12,7 +12,7 @@ export default function CartLink() {
         className="ee-mono"
         style={{
           minWidth: 22, height: 22, borderRadius: 11, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          background: count ? 'var(--ee-navy-900)' : 'var(--ee-lavender-2)', color: count ? '#fff' : 'var(--ee-ink-3)', fontSize: 11,
+          background: count ? 'var(--ee-panel)' : 'var(--ee-surface-2)', color: count ? '#fff' : 'var(--ee-ink-3)', fontSize: 11,
         }}
       >
         {count}

@@ -21,7 +21,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const email = user?.emailAddresses[0]?.emailAddress ?? '';
 
   return (
-    <div style={{ background: 'var(--ee-paper)' }}>
+    <div style={{ background: 'var(--ee-bg)' }}>
       <EENav />
 
       <div style={{ padding: '24px 56px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }} className="ee-shop-crumbs">

@@ -32,14 +32,14 @@ export default async function ConfirmPage({
     : 'pending';
 
   return (
-    <div style={{ background: 'var(--ee-paper)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EENav />
 
       <section className="ee-section" style={{ display: 'flex', justifyContent: 'center' }}>
         <div className="ee-card" style={{ width: '100%', maxWidth: 520, padding: 36 }}>
           {state === 'invalid' && (
             <>
-              <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>CONFIRMATION</div>
+              <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>CONFIRMATION</div>
               <h1 style={{ marginTop: 12, fontSize: 28, fontWeight: 800, letterSpacing: '-0.01em' }}>This link isn&apos;t valid.</h1>
               <p className="ee-body" style={{ marginTop: 10 }}>
                 It may have been copied incompletely. Try the button in your email again, or reach out to an organizer.
@@ -49,7 +49,7 @@ export default async function ConfirmPage({
 
           {state === 'inactive' && event && (
             <>
-              <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>CONFIRMATION</div>
+              <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>CONFIRMATION</div>
               <h1 style={{ marginTop: 12, fontSize: 28, fontWeight: 800, letterSpacing: '-0.01em' }}>This spot isn&apos;t active.</h1>
               <p className="ee-body" style={{ marginTop: 10 }}>
                 Your RSVP for {event.title} has changed since this email was sent, so there&apos;s nothing to confirm.
@@ -60,14 +60,14 @@ export default async function ConfirmPage({
 
           {(state === 'pending' || state === 'confirmed') && event && rsvp && (
             <>
-              <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>
+              <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>
                 {state === 'confirmed' ? 'CONFIRMED' : 'CONFIRM YOUR SPOT'}
               </div>
               <h1 style={{ marginTop: 12, fontSize: 28, fontWeight: 800, letterSpacing: '-0.01em' }}>
                 {state === 'confirmed' ? "You're confirmed. ✓" : event.title}
               </h1>
 
-              <div style={{ marginTop: 20, padding: 18, background: 'var(--ee-lavender)', borderRadius: 8, display: 'grid', gap: 8, fontSize: 14 }}>
+              <div style={{ marginTop: 20, padding: 18, background: 'var(--ee-surface)', borderRadius: 8, display: 'grid', gap: 8, fontSize: 14 }}>
                 {state === 'confirmed' && <Row label="Event" value={event.title} />}
                 <Row label="Date" value={formatET(event.event_date, { weekday: 'long', month: 'long', day: 'numeric' })} />
                 <Row label="Time" value={`${formatTimeRange(event.event_date, event.end_date)} ET`} />

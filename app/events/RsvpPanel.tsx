@@ -175,7 +175,7 @@ export default function RsvpPanel(props: RsvpPanelProps) {
   return (
     <div className="ee-card" style={{ padding: 28 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
-        <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>RSVP</div>
+        <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>RSVP</div>
         {attendeeType === 'player' && participantSteps.length > 1 && (
           <div className="ee-mono" style={{ color: 'var(--ee-ink-3)', fontSize: 10 }}>
             STEP {stepIndex + 1} OF {participantSteps.length}
@@ -212,7 +212,7 @@ export default function RsvpPanel(props: RsvpPanelProps) {
           )}
 
           {attendeeType === 'player' && requires21Plus && profile.is21Plus !== true && (
-            <div style={{ marginTop: 20, padding: 16, background: 'var(--ee-lavender)', borderRadius: 8 }}>
+            <div style={{ marginTop: 20, padding: 16, background: 'var(--ee-surface)', borderRadius: 8 }}>
               {profile.is21Plus === null && (
                 <>
                   <div className="ee-label" style={{ marginBottom: 10 }}>{AGE_21_LABEL}</div>
@@ -329,7 +329,7 @@ export default function RsvpPanel(props: RsvpPanelProps) {
           <div
             style={{
               marginTop: 16, maxHeight: 240, overflowY: 'auto',
-              padding: 16, background: 'var(--ee-paper-2)',
+              padding: 16, background: 'var(--ee-surface)',
               border: '1px solid var(--ee-line)', borderRadius: 8,
               fontSize: 13, lineHeight: 1.6, color: 'var(--ee-ink-2)',
             }}
@@ -354,7 +354,7 @@ export default function RsvpPanel(props: RsvpPanelProps) {
                 display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer',
                 color: 'var(--ee-ink-2)',
                 ...(longAgreeLabel
-                  ? { fontSize: 12.5, lineHeight: 1.55, padding: 14, background: 'var(--ee-paper-2)', border: '1px solid var(--ee-line)', borderRadius: 8 }
+                  ? { fontSize: 12.5, lineHeight: 1.55, padding: 14, background: 'var(--ee-surface)', border: '1px solid var(--ee-line)', borderRadius: 8 }
                   : { fontSize: 14, lineHeight: 1.5 }),
               }}
             >
@@ -435,20 +435,20 @@ function StatusCard({
   const copy = (() => {
     if (paid)
       return {
-        tone: 'gold',
+        tone: 'steel',
         title: "You're in. ✓",
         body: `${rsvp.amount_paid_cents ? `Paid ${usd(rsvp.amount_paid_cents)}. ` : ''}Your confirmation email has the address and details.`,
       };
     if (awaitingPayment)
       return {
-        tone: 'gold',
+        tone: 'steel',
         title: "You're accepted!",
         body: `Complete your ${usd(priceCents!)} payment to lock in your spot.`,
       };
     if (rsvp.status === 'approved' && isParticipant)
       return rsvp.attendance_confirmed_at
-        ? { tone: 'gold', title: "You're in — and confirmed.", body: 'See you there. Your email has the full details.' }
-        : { tone: 'gold', title: "You're in.", body: "Tap “Yes, I'll be there” in your approval email to confirm your spot." };
+        ? { tone: 'steel', title: "You're in — and confirmed.", body: 'See you there. Your email has the full details.' }
+        : { tone: 'steel', title: "You're in.", body: "Tap “Yes, I'll be there” in your approval email to confirm your spot." };
     if (rsvp.status === 'approved')
       return { tone: 'neutral', title: "You're coming through.", body: 'Confirmed as a spectator — no waiver needed.' };
     if (rsvp.status === 'pending')
@@ -471,18 +471,18 @@ function StatusCard({
   })();
 
   const statusLabel = paid ? (rsvp.amount_paid_cents ? 'PAID' : 'CONFIRMED') : awaitingPayment ? 'ACCEPTED' : rsvp.status.toUpperCase();
-  const bg = copy.tone === 'gold' ? 'rgba(184,140,14,0.14)' : copy.tone === 'pending' ? 'var(--ee-lavender)' : 'var(--ee-paper-2)';
-  const border = copy.tone === 'gold' ? '1px solid var(--ee-gold-deep)' : '1px solid var(--ee-line)';
+  const bg = copy.tone === 'steel' ? 'rgba(157,179,196,0.14)' : copy.tone === 'pending' ? 'var(--ee-surface)' : 'var(--ee-surface)';
+  const border = copy.tone === 'steel' ? '1px solid var(--ee-accent)' : '1px solid var(--ee-line)';
   const contact = (
     <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'inherit', borderBottom: '1px solid currentColor' }}>{CONTACT_EMAIL}</a>
   );
 
   return (
     <div className="ee-card" style={{ padding: 28 }}>
-      <div className="ee-mono" style={{ color: 'var(--ee-gold-deep)' }}>YOUR RSVP</div>
+      <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>YOUR RSVP</div>
       <div style={{ marginTop: 14, padding: 20, background: bg, border, borderRadius: 8 }}>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 10, flexWrap: 'wrap' }}>
-          <span className="ee-tag" style={{ background: 'var(--ee-navy-900)', color: 'var(--ee-paper)', fontSize: 10 }}>
+          <span className="ee-tag" style={{ background: 'var(--ee-panel)', color: 'var(--ee-ink)', fontSize: 10 }}>
             {isParticipant ? 'PARTICIPANT' : 'SPECTATOR'}
           </span>
           <span className="ee-mono" style={{ color: 'var(--ee-ink-3)', fontSize: 10 }}>{statusLabel}</span>
@@ -529,9 +529,9 @@ function ChoiceCard({ title, body, selected, onClick }: { title: string; body: s
       onClick={onClick}
       style={{
         textAlign: 'left', cursor: 'pointer', padding: 18, borderRadius: 10,
-        background: selected ? 'var(--ee-navy-900)' : 'var(--ee-paper)',
+        background: selected ? 'var(--ee-panel)' : 'var(--ee-bg)',
         color: selected ? '#fff' : 'var(--ee-ink)',
-        border: selected ? '1px solid var(--ee-navy-900)' : '1px solid var(--ee-line)',
+        border: selected ? '1px solid var(--ee-panel)' : '1px solid var(--ee-line)',
         transition: 'background 120ms ease, border-color 120ms ease',
       }}
     >
@@ -551,8 +551,8 @@ function PillButton({ selected, onClick, children }: { selected: boolean; onClic
       className="ee-tag"
       style={{
         cursor: 'pointer', border: 'none', padding: '8px 14px',
-        background: selected ? 'var(--ee-navy-900)' : 'var(--ee-lavender-2)',
-        color: selected ? 'var(--ee-paper)' : 'var(--ee-ink-2)',
+        background: selected ? 'var(--ee-panel)' : 'var(--ee-surface-2)',
+        color: selected ? 'var(--ee-ink)' : 'var(--ee-ink-2)',
       }}
     >
       {children}
@@ -571,7 +571,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function ErrorNote({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ marginTop: 16, color: '#C0392B', fontSize: 13, padding: '10px 14px', background: 'rgba(192,57,43,0.08)', borderRadius: 4, lineHeight: 1.5 }}>
+    <div style={{ marginTop: 16, color: 'var(--ee-error)', fontSize: 13, padding: '10px 14px', background: 'rgba(240,135,122,0.12)', borderRadius: 4, lineHeight: 1.5 }}>
       {children}
     </div>
   );

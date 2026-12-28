@@ -155,14 +155,14 @@ export default function SignUpPage() {
   const rightPanel = (
     <div className="ee-signup-panel" style={{ position: 'relative', overflow: 'hidden' }}>
       <EEPhoto tone="court" label="" style={{ position: 'absolute', inset: 0, borderRadius: 0 }} />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,19,37,0.45) 0%, rgba(10,19,37,0.88) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(23,26,30,0.45) 0%, rgba(23,26,30,0.88) 100%)' }} />
       <div style={{ position: 'relative', padding: '64px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '100%', color: '#fff' }}>
         <div>
-          <div className="ee-mono" style={{ color: 'var(--ee-gold)' }}>WHAT'S INCLUDED · FREE FOREVER</div>
+          <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>WHAT'S INCLUDED · FREE FOREVER</div>
           <div style={{ marginTop: 32, display: 'flex', flexDirection: 'column', gap: 20 }}>
             {INCLUDED.map(([title, body]) => (
               <div key={title} style={{ display: 'grid', gridTemplateColumns: '32px 1fr', gap: 14 }}>
-                <span style={{ width: 24, height: 24, borderRadius: '50%', background: 'var(--ee-gold)', color: 'var(--ee-navy-900)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <span style={{ width: 24, height: 24, borderRadius: '50%', background: 'var(--ee-accent)', color: 'var(--ee-panel)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <CheckIcon />
                 </span>
                 <div>
@@ -180,7 +180,7 @@ export default function SignUpPage() {
   // ── Verify step ──
   if (step === 'verify') {
     return (
-      <div className="ee-signup-grid" style={{ background: 'var(--ee-paper)' }}>
+      <div className="ee-signup-grid" style={{ background: 'var(--ee-bg)' }}>
         <div className="ee-signup-form" style={{ padding: '48px 64px', display: 'flex', flexDirection: 'column' }}>
           <EELogo />
           <div style={{ flex: 1, paddingTop: 28, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 460 }}>
@@ -206,7 +206,7 @@ export default function SignUpPage() {
               </div>
 
               {error && (
-                <div style={{ color: '#C0392B', fontSize: 13, padding: '10px 14px', background: 'rgba(192,57,43,0.08)', borderRadius: 4 }}>
+                <div style={{ color: 'var(--ee-error)', fontSize: 13, padding: '10px 14px', background: 'rgba(240,135,122,0.12)', borderRadius: 4 }}>
                   {error}
                 </div>
               )}
@@ -248,7 +248,7 @@ export default function SignUpPage() {
 
   // ── Sign-up form ──
   return (
-    <div className="ee-signup-grid" style={{ background: 'var(--ee-paper)' }}>
+    <div className="ee-signup-grid" style={{ background: 'var(--ee-bg)' }}>
       <div className="ee-signup-form" style={{ padding: '48px 64px', display: 'flex', flexDirection: 'column' }}>
         <EELogo />
 
@@ -260,7 +260,7 @@ export default function SignUpPage() {
           </p>
 
           {authBlocked && (
-            <div style={{ marginTop: 24, padding: '14px 16px', background: 'rgba(184,140,14,0.12)', border: '1px solid var(--ee-gold-deep)', borderRadius: 6, fontSize: 13, lineHeight: 1.5, color: 'var(--ee-ink-2)' }}>
+            <div style={{ marginTop: 24, padding: '14px 16px', background: 'rgba(157,179,196,0.12)', border: '1px solid var(--ee-accent)', borderRadius: 6, fontSize: 13, lineHeight: 1.5, color: 'var(--ee-ink-2)' }}>
               <strong style={{ color: 'var(--ee-ink)' }}>Sign-up didn&apos;t load.</strong> This is usually an ad blocker or
               privacy extension blocking our authentication provider. Try disabling it for this
               site, using a private window, or a different browser.
@@ -299,12 +299,12 @@ export default function SignUpPage() {
                 required
                 style={
                   confirmPassword && password && confirmPassword !== password
-                    ? { borderColor: '#C0392B' }
+                    ? { borderColor: 'var(--ee-error)' }
                     : undefined
                 }
               />
               {confirmPassword && password && confirmPassword !== password && (
-                <div style={{ color: '#C0392B', fontSize: 12, marginTop: 6 }}>
+                <div style={{ color: 'var(--ee-error)', fontSize: 12, marginTop: 6 }}>
                   Passwords don&apos;t match.
                 </div>
               )}
@@ -325,7 +325,7 @@ export default function SignUpPage() {
             </label>
 
             {error && (
-              <div style={{ color: '#C0392B', fontSize: 13, padding: '10px 14px', background: 'rgba(192,57,43,0.08)', borderRadius: 4 }}>
+              <div style={{ color: 'var(--ee-error)', fontSize: 13, padding: '10px 14px', background: 'rgba(240,135,122,0.12)', borderRadius: 4 }}>
                 {error}
               </div>
             )}

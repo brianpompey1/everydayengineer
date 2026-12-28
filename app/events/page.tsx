@@ -37,7 +37,7 @@ export default async function EventsPage() {
   }));
 
   return (
-    <div style={{ background: 'var(--ee-paper)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EEMemberNav />
       <EventsListClient events={items} />
       <EEFooter />

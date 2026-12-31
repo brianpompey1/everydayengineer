@@ -48,7 +48,7 @@ export default function CartView({ catalog, canceled, initialCode }: { catalog: 
 
   if (cart.length === 0) {
     return (
-      <section style={{ padding: '56px 56px 96px', maxWidth: 640 }} className="ee-cart-empty">
+      <section style={{ padding: '56px var(--ee-gutter) 96px', maxWidth: 640 }} className="ee-cart-empty">
         <h1 style={{ fontSize: 32, fontWeight: 800 }}>Your cart is empty.</h1>
         {canceled && <p className="ee-body" style={{ marginTop: 10 }}>Checkout was cancelled and you weren&apos;t charged.</p>}
         <Link href="/shop" className="ee-btn ee-btn-dark" style={{ marginTop: 24 }}>Browse the shop →</Link>
@@ -112,7 +112,7 @@ export default function CartView({ catalog, canceled, initialCode }: { catalog: 
               key={value}
               style={{
                 display: 'flex', gap: 12, alignItems: 'flex-start', padding: 14, borderRadius: 8, cursor: 'pointer',
-                border: fulfillment === value ? '1px solid var(--ee-panel)' : '1px solid var(--ee-line)',
+                border: fulfillment === value ? '1px solid var(--ee-ivory)' : '1px solid var(--ee-line)',
                 background: fulfillment === value ? 'var(--ee-surface)' : 'transparent',
               }}
             >

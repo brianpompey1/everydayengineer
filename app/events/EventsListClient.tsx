@@ -82,7 +82,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
           </div>
           <div style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/eec-nyc-navy.png" alt="Everyday Engineer Club, New York City" className="ee-events-seal" />
+            <img src="/brand/eec-nyc-ivory.png" alt="Everyday Engineer Club, New York City" className="ee-events-seal" />
             <button
               onClick={() => setView(view === 'list' ? 'calendar' : 'list')}
               className={view === 'calendar' ? 'ee-btn ee-btn-dark' : 'ee-btn ee-btn-ghost'}
@@ -95,20 +95,20 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
       </section>
 
       {events.length === 0 ? (
-        <section style={{ padding: '0 56px 96px' }}>
+        <section style={{ padding: '0 var(--ee-gutter) 96px' }}>
           <div style={{ padding: 48, textAlign: 'center', background: 'var(--ee-surface)', borderRadius: 12 }}>
             <h3 style={{ fontSize: 20, fontWeight: 700 }}>No events yet.</h3>
             <p className="ee-body" style={{ marginTop: 8 }}>Check back soon — events are added regularly.</p>
           </div>
         </section>
       ) : view === 'calendar' ? (
-        <section style={{ padding: '16px 56px 96px' }}>
+        <section style={{ padding: '16px var(--ee-gutter) 96px' }}>
           <EventsCalendar events={events} />
         </section>
       ) : (
         <>
           {/* Filter strip */}
-          <section style={{ padding: '16px 56px', borderTop: '1px solid var(--ee-line)', borderBottom: '1px solid var(--ee-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, position: 'sticky', top: 80, background: 'var(--ee-bg)', zIndex: 10 }}>
+          <section style={{ padding: '16px var(--ee-gutter)', borderTop: '1px solid var(--ee-line)', borderBottom: '1px solid var(--ee-line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, position: 'sticky', top: 80, background: 'var(--ee-bg)', zIndex: 10 }}>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {categories.map((c) => (
                 <button key={c} onClick={() => setActiveCategory(c)} className="ee-tag" style={{ background: activeCategory === c ? 'var(--ee-panel)' : 'var(--ee-surface-2)', color: activeCategory === c ? 'var(--ee-ink)' : 'var(--ee-ink-2)', padding: '8px 14px', cursor: 'pointer', border: 'none' }}>
@@ -149,7 +149,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
 
           {/* Featured event */}
           {activeCategory === 'All' && activeState === 'All' && activeUniversity === 'All' && featured && (
-            <section style={{ padding: '40px 56px 24px' }}>
+            <section style={{ padding: '40px var(--ee-gutter) 24px' }}>
               <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 14 }}>FEATURED · UP NEXT</div>
               <Link href={`/events/${featured.id}`} className="ee-featured-grid ee-card-hover" style={{ background: 'var(--ee-bg)', border: '1px solid var(--ee-line)', borderRadius: 12, overflow: 'hidden' }}>
                 <EEPhoto tone="warm" src={featured.coverImage} alt={featured.title} label={featured.coverImage ? '' : (featured.category ?? '').toUpperCase()} style={{ aspectRatio: '5/3', borderRadius: 0 }} />
@@ -176,7 +176,7 @@ export default function EventsListClient({ events }: { events: EventListItem[] }
           )}
 
           {/* Event list */}
-          <section style={{ padding: '16px 56px 96px' }}>
+          <section style={{ padding: '16px var(--ee-gutter) 96px' }}>
             <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 16 }}>UPCOMING</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {filtered.map((e, i) => {

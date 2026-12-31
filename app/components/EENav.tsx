@@ -8,7 +8,6 @@ import EELogo from './EELogo';
 const LINKS = [
   { href: '/about', label: 'About' },
   { href: '/events', label: 'Events' },
-  { href: '/about#community', label: 'Community' },
   { href: '/shop', label: 'Shop' },
 ];
 
@@ -18,7 +17,7 @@ export default function EENav() {
 
   return (
     <nav className="ee-nav">
-      <EELogo />
+      <EELogo mark={false} />
       <div className="ee-nav-links">
         {LINKS.map(({ href, label }) => {
           const active = pathname === href;

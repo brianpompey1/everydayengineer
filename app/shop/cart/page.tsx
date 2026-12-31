@@ -22,7 +22,7 @@ export default async function CartPage({ searchParams }: { searchParams: Promise
   return (
     <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
       <EENav />
-      <div style={{ padding: '24px 56px 0' }} className="ee-shop-crumbs">
+      <div style={{ padding: '24px var(--ee-gutter) 0' }} className="ee-shop-crumbs">
         <Link href="/shop" className="ee-mono" style={{ color: 'var(--ee-ink-2)' }}>← Keep shopping</Link>
       </div>
       <CartView catalog={catalog} canceled={Boolean(canceled)} initialCode={initialCode} />

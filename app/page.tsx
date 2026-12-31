@@ -11,6 +11,9 @@ const TILES = [
   { num: '03', title: 'Merch', body: 'Shop the club collection', href: '/shop' },
 ];
 
+/** Real event photos, biggest first: five fill the grid. Files go in public/community. */
+const COMMUNITY_PHOTOS: { src: string; alt: string; label?: string }[] = [];
+
 const PILLARS = [
   {
     num: '01',
@@ -39,39 +42,31 @@ export default function LandingPage() {
 
       {/* HERO */}
       <section className="ee-hero">
+        <Image
+          src="/hero.jpg"
+          alt="Everyday Engineer Club members in club jerseys on a basketball court"
+          fill
+          priority
+          sizes="100vw"
+          className="ee-hero-photo"
+        />
         <div className="ee-hero-inner">
-          <p className="ee-hero-tagline">The Everyday Engineer Club</p>
-          <h1 className="ee-h1 ee-hero-headline">Built for more.</h1>
-          <p className="ee-body" style={{ maxWidth: 460, marginTop: 26, fontSize: 18 }}>
-            A lifestyle community for engineers and ambitious professionals.
+          <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 20 }}>
+            EST. 2025 · NEW YORK, NY
+          </div>
+          <h1 className="ee-h1 ee-hero-headline">
+            Engineering<br />
+            <span style={{ color: 'var(--ee-accent)' }}>Culture,</span><br />
+            Reimagined.
+          </h1>
+          <p className="ee-body" style={{ color: 'var(--ee-ink)', maxWidth: 520, marginTop: 28, fontSize: 18 }}>
+            Everyday Engineer Club is a lifestyle community for engineers and ambitious professionals who are building more than just their careers.
           </p>
-          <div style={{ display: 'flex', gap: 14, marginTop: 34, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 14, marginTop: 36, flexWrap: 'wrap' }}>
             <Link href="/signup" className="ee-btn ee-btn-primary">Join the community →</Link>
             <Link href="/events" className="ee-btn ee-btn-ghost">Explore events</Link>
           </div>
         </div>
-        <div className="ee-hero-photo">
-          <Image
-            src="/hero.jpg"
-            alt="Everyday Engineer Club members in club jerseys on a basketball court"
-            fill
-            priority
-            sizes="(max-width: 767px) 100vw, 50vw"
-          />
-        </div>
-      </section>
-
-      {/* EVENTS / COMMUNITY / MERCH */}
-      <section className="ee-tiles" aria-label="Explore the club">
-        {TILES.map((t) => (
-          <Link key={t.num} href={t.href} className={`ee-tile ${t.steel ? 'ee-tile-steel' : ''}`}>
-            <span className="ee-tile-title">{t.num}&nbsp; {t.title}</span>
-            <span className="ee-tile-foot">
-              {t.body}
-              <span className="ee-tile-arrow" aria-hidden="true">→</span>
-            </span>
-          </Link>
-        ))}
       </section>
 
       {/* THREE PILLARS */}
@@ -132,8 +127,9 @@ export default function LandingPage() {
       <section className="ee-section ee-grid-founder">
         <div style={{ position: 'relative', aspectRatio: '4/5', borderRadius: 8, overflow: 'hidden' }}>
           <Image
-            src="/founder.png"
+            src="/founder.jpg"
             alt="Guitry Germain, Founder"
+            sizes="(max-width: 767px) 100vw, 50vw"
             fill
             style={{ objectFit: 'cover', objectPosition: 'top' }}
           />
@@ -169,26 +165,45 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* COMMUNITY GRID */}
-      <section className="ee-section" style={{ background: 'var(--ee-surface)' }}>
-        <div style={{ textAlign: 'center', marginBottom: 56 }}>
-          <div className="ee-eyebrow">THE FIELD</div>
-          <h2 className="ee-h2" style={{ marginTop: 16 }}>Community in Action</h2>
-          <p className="ee-body" style={{ marginTop: 16, maxWidth: 520, marginLeft: 'auto', marginRight: 'auto' }}>
-            Beyond the screen. Real moments of connection, competition, and growth.
-          </p>
-        </div>
-        <div className="ee-grid-community">
-          <EEPhoto tone="court" label="SOCIETY HOOPS · WED LEAGUE" style={{ gridColumn: 'span 2', gridRow: 'span 2' }} />
-          <EEPhoto tone="paper" label="WELLNESS RETREAT · CATSKILLS" />
-          <EEPhoto tone="warm" label="NETWORKING · DUMBO LOFT" />
-          <EEPhoto tone="dark" label="DEEP-TECH WORKSHOP" />
-          <EEPhoto tone="cool" label="FIELD JOURNAL · ISSUE 12" />
-        </div>
+      {/* EVENTS / COMMUNITY / MERCH */}
+      <section className="ee-tiles" aria-label="Explore the club">
+        {TILES.map((t) => (
+          <Link key={t.num} href={t.href} className={`ee-tile ${t.steel ? 'ee-tile-steel' : ''}`}>
+            <span className="ee-tile-title">{t.num}&nbsp; {t.title}</span>
+            <span className="ee-tile-foot">
+              {t.body}
+              <span className="ee-tile-arrow" aria-hidden="true">→</span>
+            </span>
+          </Link>
+        ))}
       </section>
 
+      {/* COMMUNITY GRID — appears once there are real photos to show */}
+      {COMMUNITY_PHOTOS.length > 0 && (
+        <section className="ee-section" style={{ background: 'var(--ee-surface)' }}>
+          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+            <div className="ee-eyebrow">THE FIELD</div>
+            <h2 className="ee-h2" style={{ marginTop: 16 }}>Community in Action</h2>
+            <p className="ee-body" style={{ marginTop: 16, maxWidth: 520, marginLeft: 'auto', marginRight: 'auto' }}>
+              Beyond the screen. Real moments of connection, competition, and growth.
+            </p>
+          </div>
+          <div className="ee-grid-community">
+            {COMMUNITY_PHOTOS.map((photo, i) => (
+              <EEPhoto
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                label={photo.label}
+                style={i === 0 ? { gridColumn: 'span 2', gridRow: 'span 2' } : undefined}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* NEWSLETTER / DISPATCH */}
-      <section className="ee-section-sm" style={{ background: 'var(--ee-panel)', color: 'var(--ee-ink)' }}>
+      <section className="ee-section-sm">
         <div className="ee-grid-newsletter">
           <div>
             <div className="ee-eyebrow">DISPATCH</div>

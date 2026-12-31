@@ -96,7 +96,7 @@ export default function MembershipPage() {
       <EENav />
 
       {/* Editorial masthead */}
-      <section style={{ padding: '64px 56px 80px', borderBottom: '1px solid var(--ee-ink)' }}>
+      <section style={{ padding: '64px var(--ee-gutter) 80px', borderBottom: '1px solid var(--ee-ink)' }}>
         <div
           style={{
             display: 'flex',
@@ -144,7 +144,7 @@ export default function MembershipPage() {
             <div
               key={t.name}
               style={{
-                padding: '80px 56px',
+                padding: '80px var(--ee-gutter)',
                 background: t.highlight ? 'var(--ee-panel)' : 'var(--ee-bg)',
                 color: t.highlight ? '#fff' : 'var(--ee-ink)',
                 borderRight: i === 0 ? '1px solid var(--ee-ink)' : 'none',
@@ -262,7 +262,7 @@ export default function MembershipPage() {
       </section>
 
       {/* Benefits as numbered editorial entries */}
-      <section style={{ padding: '120px 56px' }}>
+      <section style={{ padding: '120px var(--ee-gutter)' }}>
         <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 16 }}>
           § INVENTORY · EIGHT ENTRIES
         </div>
@@ -322,7 +322,7 @@ export default function MembershipPage() {
       </section>
 
       {/* Photo slab */}
-      <section style={{ padding: '0 56px 120px' }}>
+      <section style={{ padding: '0 var(--ee-gutter) 120px' }}>
         <EEPhoto
           tone="court"
           label="SOCIETY HOOPS · WEDS · BROOKLYN"
@@ -331,7 +331,7 @@ export default function MembershipPage() {
       </section>
 
       {/* FAQ — manuscript style */}
-      <section style={{ padding: '120px 56px', background: 'var(--ee-surface)' }}>
+      <section style={{ padding: '120px var(--ee-gutter)', background: 'var(--ee-surface)' }}>
         <div className="ee-mono" style={{ color: 'var(--ee-accent)', marginBottom: 16 }}>
           § APPENDIX B · COMMON QUERIES
         </div>

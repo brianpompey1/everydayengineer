@@ -20,8 +20,6 @@ const COLS = [
   },
 ];
 
-const SOCIAL = ['IG', 'LI', 'TW', 'YT'];
-
 export default function EEFooter() {
   return (
     <footer className="ee-foot">
@@ -41,28 +39,6 @@ export default function EEFooter() {
           >
             A lifestyle community for engineers and ambitious professionals building more than just their careers. New York, NY.
           </p>
-          <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
-            {SOCIAL.map((s) => (
-              <span
-                key={s}
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: '50%',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 11,
-                  fontFamily: 'var(--ee-mono)',
-                  color: 'rgba(255,255,255,0.7)',
-                  cursor: 'pointer',
-                }}
-              >
-                {s}
-              </span>
-            ))}
-          </div>
         </div>
 
         {COLS.map(({ title, links }) => (
@@ -94,11 +70,6 @@ export default function EEFooter() {
       >
         <div className="ee-mono" style={{ color: 'rgba(255,255,255,0.5)' }}>
           © 2026 Everyday Engineer · New York, NY
-        </div>
-        <div className="ee-mono" style={{ color: 'rgba(255,255,255,0.5)', display: 'flex', gap: 24 }}>
-          <Link href="#">Privacy</Link>
-          <Link href="#">Terms</Link>
-          <Link href="#">Code of Conduct</Link>
         </div>
       </div>
     </footer>

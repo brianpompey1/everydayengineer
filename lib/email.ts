@@ -66,18 +66,18 @@ export async function sendBatch(messages: SendArgs[]): Promise<{ ok: boolean; er
 // ── Shell ──────────────────────────────────────────────────
 function shell(bodyHtml: string): string {
   return `
-  <div style="background:#F6F5F1;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-    <div style="max-width:540px;margin:0 auto;background:#ffffff;border:1px solid rgba(15,26,46,0.10);border-radius:12px;overflow:hidden;">
-      <div style="background:#0F1A2E;padding:22px 28px;">
+  <div style="background:#F5F5F2;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+    <div style="max-width:540px;margin:0 auto;background:#ffffff;border:1px solid rgba(23,26,30,0.10);border-radius:12px;overflow:hidden;">
+      <div style="background:#171A1E;padding:22px 28px;">
         <img src="https://everydayeng.com/brand/e-cream.png" width="25" height="30" alt="" style="vertical-align:middle;margin-right:14px;border:0;" />
-        <span style="vertical-align:middle;color:#E8B520;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+        <span style="vertical-align:middle;color:#E8E1D5;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
           Everyday Engineer Club
         </span>
       </div>
-      <div style="padding:28px;color:#0F1A2E;font-size:15px;line-height:1.6;">
+      <div style="padding:28px;color:#171A1E;font-size:15px;line-height:1.6;">
         ${bodyHtml}
       </div>
-      <div style="padding:18px 28px;border-top:1px solid rgba(15,26,46,0.10);color:#5A6378;font-size:12px;line-height:1.5;">
+      <div style="padding:18px 28px;border-top:1px solid rgba(23,26,30,0.10);color:#59636C;font-size:12px;line-height:1.5;">
         This is an automated message — replies to this address aren't monitored.
       </div>
     </div>
@@ -95,7 +95,7 @@ function esc(value: string): string {
 }
 
 function heading(text: string): string {
-  return `<h1 style="margin:0 0 14px;font-size:22px;font-weight:800;letter-spacing:-0.01em;color:#0F1A2E;">${esc(text)}</h1>`;
+  return `<h1 style="margin:0 0 14px;font-size:22px;font-weight:800;letter-spacing:-0.01em;color:#171A1E;">${esc(text)}</h1>`;
 }
 
 function detailBlock(rows: [string, string][]): string {
@@ -104,12 +104,12 @@ function detailBlock(rows: [string, string][]): string {
     .map(
       ([k, v]) => `
       <tr>
-        <td style="padding:6px 0;color:#5A6378;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;width:110px;vertical-align:top;">${esc(k)}</td>
-        <td style="padding:6px 0;color:#0F1A2E;font-size:14px;">${esc(v)}</td>
+        <td style="padding:6px 0;color:#59636C;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;width:110px;vertical-align:top;">${esc(k)}</td>
+        <td style="padding:6px 0;color:#171A1E;font-size:14px;">${esc(v)}</td>
       </tr>`
     )
     .join('');
-  return `<table style="width:100%;border-collapse:collapse;margin:18px 0;background:#F1F2F8;border-radius:8px;padding:8px;">
+  return `<table style="width:100%;border-collapse:collapse;margin:18px 0;background:#EDF0F2;border-radius:8px;padding:8px;">
     <tbody style="padding:12px;">${items}</tbody>
   </table>`;
 }
@@ -163,7 +163,7 @@ function attendeeDetails(ctx: EventEmailContext, { includeEvent = true } = {}): 
   return `
     ${detailBlock(rows)}
     ${ctx.venueAddress
-      ? `<p style="margin:0 0 14px;color:#5A6378;font-size:13px;">Please keep the address to yourself — it's only shared with confirmed attendees.</p>`
+      ? `<p style="margin:0 0 14px;color:#59636C;font-size:13px;">Please keep the address to yourself — it's only shared with confirmed attendees.</p>`
       : ''}`;
 }
 
@@ -185,13 +185,13 @@ function confirmButton(url: string, label = "Yes, I'll be there →"): string {
   const href = esc(url);
   return `
     <table role="presentation" cellspacing="0" cellpadding="0" style="margin:20px 0 8px;">
-      <tr><td style="background:#0F1A2E;border-radius:6px;">
+      <tr><td style="background:#171A1E;border-radius:6px;">
         <a href="${href}" style="display:inline-block;padding:14px 26px;color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;">${esc(label)}</a>
       </td></tr>
     </table>
-    <p style="margin:0 0 14px;color:#5A6378;font-size:12px;">
+    <p style="margin:0 0 14px;color:#59636C;font-size:12px;">
       Button not working? Paste this into your browser:<br>
-      <a href="${href}" style="color:#5A6378;word-break:break-all;">${href}</a>
+      <a href="${href}" style="color:#59636C;word-break:break-all;">${href}</a>
     </p>`;
 }
 
@@ -207,7 +207,7 @@ function customMessage(text: string, memberName: string | null): string {
   const linkify = (html: string) =>
     html.replace(/\b((?:https?:\/\/|www\.)[^\s<]+[^\s<.,!?)])/g, (url) => {
       const href = url.startsWith('http') ? url : `https://${url}`;
-      return `<a href="${href}" style="color:#0F1A2E;">${url}</a>`;
+      return `<a href="${href}" style="color:#171A1E;">${url}</a>`;
     });
   const paragraphs = text
     .split(/\n\s*\n/)
@@ -270,7 +270,7 @@ export function playerApproved(ctx: EventEmailContext) {
         ${customMessage(ctx.confirmedMessage, ctx.memberName)}
         ${ctx.venueAddress
           ? `${detailBlock([['Address', ctx.venueAddress.replace(/\s*\n\s*/g, ', ')]])}
-             <p style="margin:0 0 14px;color:#5A6378;font-size:13px;">Please keep the address to yourself — it's only shared with confirmed attendees.</p>`
+             <p style="margin:0 0 14px;color:#59636C;font-size:13px;">Please keep the address to yourself — it's only shared with confirmed attendees.</p>`
           : ''}
         ${ctx.confirmUrl
           ? `<p style="margin:0 0 4px;">If you're able to attend, tap the button below to confirm your spot.</p>
@@ -301,9 +301,9 @@ export function playerApproved(ctx: EventEmailContext) {
 }
 
 const contactLine = () =>
-  `<p style="margin:14px 0 0;color:#5A6378;font-size:13px;">
+  `<p style="margin:14px 0 0;color:#59636C;font-size:13px;">
      Payments are non-refundable. Can't make it? Email
-     <a href="mailto:${CONTACT_EMAIL}" style="color:#5A6378;">${CONTACT_EMAIL}</a>.
+     <a href="mailto:${CONTACT_EMAIL}" style="color:#59636C;">${CONTACT_EMAIL}</a>.
    </p>`;
 
 /** Paid events: sent on approval instead of playerApproved. */
@@ -346,7 +346,7 @@ export function paymentConfirmed(ctx: EventEmailContext) {
           ...(ctx.amountPaidCents ? ([['Paid', usd(ctx.amountPaidCents)]] as [string, string][]) : []),
         ])}
         ${ctx.venueAddress
-          ? `<p style="margin:0 0 14px;color:#5A6378;font-size:13px;">Please keep the address to yourself — it's only shared with confirmed attendees.</p>`
+          ? `<p style="margin:0 0 14px;color:#59636C;font-size:13px;">Please keep the address to yourself — it's only shared with confirmed attendees.</p>`
           : ''}
         ${contactLine()}
       `),
@@ -462,13 +462,13 @@ function addressLines(a: OrderEmailContext['order']['shipping_address']): string
 function orderTable({ order, items }: OrderEmailContext): string {
   const row = (label: string, value: string, strong = false) => `
     <tr>
-      <td style="padding:6px 0;color:${strong ? '#0F1A2E' : '#5A6378'};font-size:14px;${strong ? 'font-weight:700;' : ''}">${label}</td>
-      <td style="padding:6px 0;text-align:right;color:#0F1A2E;font-size:14px;${strong ? 'font-weight:700;' : ''}">${value}</td>
+      <td style="padding:6px 0;color:${strong ? '#171A1E' : '#59636C'};font-size:14px;${strong ? 'font-weight:700;' : ''}">${label}</td>
+      <td style="padding:6px 0;text-align:right;color:#171A1E;font-size:14px;${strong ? 'font-weight:700;' : ''}">${value}</td>
     </tr>`;
   const lines = items
     .map((i) =>
       row(
-        `${esc(i.name)}${i.detail ? ` <span style="color:#5A6378;">(${esc(i.detail)})</span>` : ''} × ${i.quantity}`,
+        `${esc(i.name)}${i.detail ? ` <span style="color:#59636C;">(${esc(i.detail)})</span>` : ''} × ${i.quantity}`,
         usd(i.unit_cents * i.quantity)
       )
     )
@@ -477,7 +477,7 @@ function orderTable({ order, items }: OrderEmailContext): string {
     <table style="width:100%;border-collapse:collapse;margin:18px 0;">
       <tbody>
         ${lines}
-        <tr><td colspan="2" style="border-top:1px solid rgba(15,26,46,0.10);padding-top:4px;"></td></tr>
+        <tr><td colspan="2" style="border-top:1px solid rgba(23,26,30,0.10);padding-top:4px;"></td></tr>
         ${row('Subtotal', usd(order.subtotal_cents))}
         ${order.discount_cents ? row(`Discount (${esc(order.discount_code ?? '')})`, `−${usd(order.discount_cents)}`) : ''}
         ${row(order.fulfillment === 'pickup' ? 'Pickup' : 'Shipping', order.shipping_cents ? usd(order.shipping_cents) : 'Free')}
@@ -506,9 +506,9 @@ export function orderConfirmed(ctx: OrderEmailContext) {
         : `<p style="margin:0 0 6px;"><strong>Shipping to:</strong></p>
            <p style="margin:0 0 14px;">${[order.customer_name, ...where].filter(Boolean).map((l) => esc(l!)).join('<br>')}</p>
            <p style="margin:0 0 14px;">We'll let you know when it ships.</p>`}
-      <p style="margin:14px 0 0;color:#5A6378;font-size:13px;">
+      <p style="margin:14px 0 0;color:#59636C;font-size:13px;">
         Questions about your order? Email
-        <a href="mailto:${CONTACT_EMAIL}" style="color:#5A6378;">${CONTACT_EMAIL}</a> with your order number.
+        <a href="mailto:${CONTACT_EMAIL}" style="color:#59636C;">${CONTACT_EMAIL}</a> with your order number.
       </p>
     `),
   };
@@ -538,7 +538,7 @@ export function newOrderAlert(ctx: OrderEmailContext) {
         ? `<p style="margin:0 0 6px;font-weight:700;">Ship to:</p>
            <p style="margin:0 0 14px;">${[order.customer_name, ...where].filter(Boolean).map((l) => esc(l!)).join('<br>')}</p>`
         : `<p style="margin:0 0 14px;">They'll pick this up at an upcoming event — email them which one.</p>`}
-      <p style="margin:0;color:#5A6378;font-size:13px;">
+      <p style="margin:0;color:#59636C;font-size:13px;">
         When it's done, set this order's <strong>status</strong> to
         <strong>${order.fulfillment === 'pickup' ? 'picked_up' : 'shipped'}</strong> in Supabase → orders.
       </p>
@@ -557,7 +557,7 @@ export function backInStock(ctx: { productName: string; size: string; url: strin
         The <strong>${esc(what)}</strong> you asked about is back in stock. Quantities are limited, so grab yours soon.
       </p>
       ${confirmButton(ctx.url, 'Shop now →')}
-      <p style="margin:14px 0 0;color:#5A6378;font-size:13px;">
+      <p style="margin:14px 0 0;color:#59636C;font-size:13px;">
         You're getting this once because you asked to be notified. We won't email you about it again.
       </p>
     `),

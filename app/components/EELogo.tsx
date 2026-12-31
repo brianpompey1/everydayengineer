@@ -3,7 +3,8 @@ import Link from 'next/link';
 interface EELogoProps {
   /** Height of the E, in pixels. */
   size?: number;
-  label?: boolean;
+  /** The solid E beside the name. Page headers show the name alone. */
+  mark?: boolean;
   /** Empty renders the logo without its own link. */
   href?: string;
 }
@@ -24,11 +25,11 @@ export function EEMark({ size = 34 }: { size?: number }) {
   );
 }
 
-export default function EELogo({ size = 34, label = true, href = '/' }: EELogoProps) {
+export default function EELogo({ size = 34, mark = true, href = '/' }: EELogoProps) {
   const inner = (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-      <EEMark size={size} />
-      {label && <span className="ee-logo-text">Everyday Engineer</span>}
+      {mark && <EEMark size={size} />}
+      <span className="ee-logo-text">Everyday Engineer</span>
     </span>
   );
 

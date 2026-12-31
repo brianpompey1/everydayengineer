@@ -99,6 +99,10 @@ export async function getOrCreateMember(clerkUser: ClerkUserInput): Promise<Memb
     if (emailFetchError) throw emailFetchError;
 
     if (byEmail) {
+      // Test logins (staging, local) share the live database. Re-linking would
+      // point the real member at a test account, so only read the row.
+      if (process.env.CLERK_SECRET_KEY?.startsWith('sk_test_')) return byEmail as Member;
+
       const { data: relinked, error: relinkError } = await supabaseAdmin
         .from('members')
         .update({

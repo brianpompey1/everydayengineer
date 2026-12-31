@@ -61,7 +61,7 @@ export default async function TodayPage() {
       </section>
 
       {/* Upcoming events */}
-      <section style={{ padding: '0 56px 96px' }}>
+      <section style={{ padding: '0 var(--ee-gutter) 96px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 32 }}>
           <div>
             <div className="ee-eyebrow">UPCOMING EVENTS</div>
@@ -119,7 +119,7 @@ export default async function TodayPage() {
 
       {/* Profile prompt — only shown if profile is incomplete */}
       {showProfilePrompt && (
-        <section style={{ padding: '0 56px 96px' }}>
+        <section style={{ padding: '0 var(--ee-gutter) 96px' }}>
           <div style={{ background: 'var(--ee-panel)', borderRadius: 12, padding: '40px 48px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 32, alignItems: 'center' }}>
             <div>
               <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>YOUR PROFILE</div>

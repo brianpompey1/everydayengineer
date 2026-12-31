@@ -1,7 +1,8 @@
 import { currentUser } from '@clerk/nextjs/server';
-import { redirect, notFound } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import EEMemberNav from '../../components/EEMemberNav';
+import EENav from '../../components/EENav';
 import EEFooter from '../../components/EEFooter';
 import EEPhoto from '../../components/EEPhoto';
 import { getEventById } from '@/lib/events';
@@ -27,20 +28,22 @@ function Icon({ d, size = 14, color }: { d: string; size?: number; color?: strin
 export default async function EventDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const clerkUser = await currentUser();
-  if (!clerkUser) redirect('/signin');
 
   const event = await getEventById(id);
-  if (!event) notFound();
+  // Visitors only see published events.
+  if (!event || (!clerkUser && !event.is_published)) notFound();
 
-  const member = await getOrCreateMember({
+  const member = clerkUser && await getOrCreateMember({
     id: clerkUser.id,
     email: clerkUser.emailAddresses[0]?.emailAddress ?? '',
     fullName: clerkUser.fullName,
     avatarUrl: clerkUser.imageUrl,
   });
-  const rsvp = await getRsvp(event.id, member.id);
+  const rsvp = member ? await getRsvp(event.id, member.id) : null;
 
   const date = new Date(event.event_date);
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered per request
+  const ended = new Date(event.end_date ?? event.event_date).getTime() < Date.now();
   const going = event.rsvp_count ?? 0;
   const spectators = event.counts?.spectators ?? 0;
   const spotsLeft = event.capacity != null ? Math.max(event.capacity - going, 0) : null;
@@ -48,7 +51,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
 
   return (
     <div style={{ background: 'var(--ee-bg)', minHeight: '100vh' }}>
-      <EEMemberNav />
+      {clerkUser ? <EEMemberNav /> : <EENav />}
 
       {/* Hero */}
       <section className="ee-detail-hero">
@@ -131,44 +134,64 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
               </div>
             )}
 
-            <RsvpPanel
-              eventId={event.id}
-              eventTitle={event.title}
-              spotsLeft={spotsLeft}
-              eventFull={eventFull}
-              allowSpectators={event.allow_spectators}
-              requires21Plus={event.requires_21_plus}
-              waiver={readEventWaiver(event)}
-              priceCents={event.price_cents}
-              payUrl={
-                rsvp && event.price_cents && rsvp.status === 'approved' && !rsvp.paid_at
-                  ? payUrl(rsvp.id)
-                  : null
-              }
-              rsvp={
-                rsvp
-                  ? {
-                      attendee_type: rsvp.attendee_type,
-                      status: rsvp.status,
-                      attendance_confirmed_at: rsvp.attendance_confirmed_at,
-                      paid_at: rsvp.paid_at,
-                      amount_paid_cents: rsvp.amount_paid_cents,
-                    }
-                  : null
-              }
-              profile={{
-                fullName: member.full_name,
-                phone: member.phone,
-                companyOrSchool: member.company_or_school,
-                professionalStatus: member.professional_status,
-                discipline: member.discipline,
-                shirtSize: member.shirt_size,
-                is21Plus: member.is_21_plus,
-                emergencyContactName: member.emergency_contact_name,
-                emergencyContactPhone: member.emergency_contact_phone,
-                heardAboutUs: member.heard_about_us,
-              }}
-            />
+            {member ? (
+              <RsvpPanel
+                eventId={event.id}
+                eventTitle={event.title}
+                spotsLeft={spotsLeft}
+                eventFull={eventFull}
+                allowSpectators={event.allow_spectators}
+                requires21Plus={event.requires_21_plus}
+                waiver={readEventWaiver(event)}
+                priceCents={event.price_cents}
+                payUrl={
+                  rsvp && event.price_cents && rsvp.status === 'approved' && !rsvp.paid_at
+                    ? payUrl(rsvp.id)
+                    : null
+                }
+                rsvp={
+                  rsvp
+                    ? {
+                        attendee_type: rsvp.attendee_type,
+                        status: rsvp.status,
+                        attendance_confirmed_at: rsvp.attendance_confirmed_at,
+                        paid_at: rsvp.paid_at,
+                        amount_paid_cents: rsvp.amount_paid_cents,
+                      }
+                    : null
+                }
+                profile={{
+                  fullName: member.full_name,
+                  phone: member.phone,
+                  companyOrSchool: member.company_or_school,
+                  professionalStatus: member.professional_status,
+                  discipline: member.discipline,
+                  shirtSize: member.shirt_size,
+                  is21Plus: member.is_21_plus,
+                  emergencyContactName: member.emergency_contact_name,
+                  emergencyContactPhone: member.emergency_contact_phone,
+                  heardAboutUs: member.heard_about_us,
+                }}
+              />
+            ) : ended ? (
+              <div className="ee-card" style={{ padding: 28 }}>
+                <h3 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.01em' }}>This event has ended.</h3>
+                <Link href="/events" className="ee-btn ee-btn-ghost" style={{ marginTop: 18 }}>See what&apos;s next</Link>
+              </div>
+            ) : (
+              <div className="ee-card" style={{ padding: 28 }}>
+                <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>RSVP</div>
+                <h3 style={{ marginTop: 12, fontSize: 22, fontWeight: 800, letterSpacing: '-0.01em' }}>Want to come?</h3>
+                <p className="ee-body" style={{ marginTop: 10, fontSize: 14 }}>
+                  RSVPs are for members. Joining is free and takes about a minute.
+                  {event.price_cents ? ` This event is $${(event.price_cents / 100).toFixed(event.price_cents % 100 === 0 ? 0 : 2)}, and you only pay once you're accepted.` : ''}
+                </p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 20 }}>
+                  <Link href={`/signin?redirect_url=${encodeURIComponent(`/events/${event.id}`)}`} className="ee-btn ee-btn-primary">Sign in to RSVP</Link>
+                  <Link href="/signup" className="ee-btn ee-btn-ghost">Join free</Link>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>

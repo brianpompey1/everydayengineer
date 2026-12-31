@@ -4,6 +4,8 @@ const isPublicRoute = createRouteMatcher([
   '/',
   '/about',
   '/membership',
+  // Anyone can browse events; RSVPing needs an account (checked in the action).
+  '/events(.*)',
   '/shop(.*)',
   '/signin(.*)',
   '/signup(.*)',

@@ -3,6 +3,7 @@
 /* ── Design tokens: "Black base, steel blue mood" ── */
 :root {
   color-scheme: dark;
+  --ee-gutter: 56px;         /* page side padding */
 
   /* Surfaces */
   --ee-bg: #171A1E;          /* graphite black, every page */
@@ -265,11 +266,11 @@ a { color: inherit; text-decoration: none; }
 /* ── Logo mark ── */
 .ee-logo-text {
   font-family: var(--ee-sans);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.005em;
   line-height: 1.1;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
 }
 .ee-events-seal { width: 176px; height: 176px; display: block; }
@@ -336,9 +337,7 @@ a { color: inherit; text-decoration: none; }
 .ee-nav-links {
   display: flex;
   gap: 36px;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ee-ink-2);
 }
@@ -428,17 +427,17 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ── Hero ── */
-.ee-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
-.ee-hero-inner { padding: 72px 56px; align-self: center; }
-.ee-hero-tagline { font-family: var(--ee-display); font-style: italic; font-size: 28px; color: var(--ee-accent); margin: 0 0 18px; }
-.ee-hero-headline { color: var(--ee-ivory); font-size: clamp(56px, 7vw, 112px); line-height: 0.94; text-transform: uppercase; }
-.ee-hero-photo { position: relative; overflow: hidden; }
+.ee-hero { position: relative; height: 720px; overflow: hidden; }
 /* Cools the gym colors toward the palette; the photo file itself is untouched. */
-.ee-hero-photo img { object-fit: cover; object-position: 48% 40%; filter: grayscale(0.85) contrast(1.12) brightness(0.95); }
-.ee-hero-photo::before,
-.ee-hero-photo::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.ee-hero-photo::before { background: #9DB3C4; mix-blend-mode: multiply; }
-.ee-hero-photo::after { background: linear-gradient(90deg, var(--ee-bg) 0%, rgba(23,26,30,0) 28%); }
+.ee-hero-photo { object-fit: cover; object-position: center; filter: grayscale(0.7) contrast(1.05); }
+.ee-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23,26,30,0.94) 0%, rgba(23,26,30,0.62) 50%, rgba(36,56,77,0.32) 100%);
+}
+.ee-hero-inner { position: relative; z-index: 1; padding: 110px var(--ee-gutter); max-width: 900px; }
+.ee-hero-headline { color: var(--ee-ink); font-size: 104px; line-height: 0.94; }
 
 /* ── Homepage tiles ── */
 .ee-tiles { background: var(--ee-panel); padding: 28px 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -467,14 +466,18 @@ a { color: inherit; text-decoration: none; }
   .ee-nav-links { display: none; }
   .ee-nav-shop { display: inline-block; }
   .ee-foot { padding: 48px 32px 24px; }
+  .ee-hero-headline { font-size: 72px; }
 }
 
 @media (max-width: 767px) {
+  :root { --ee-gutter: 20px; }
+
   /* Typography */
   .ee-h1 { font-size: 36px; }
   .ee-h2 { font-size: 28px; }
   .ee-nav { padding: 0 20px; }
-  .ee-nav .ee-logo-text { display: none; }
+  .ee-nav .ee-logo-text { white-space: normal; width: min-content; font-size: 16px; line-height: 1.05; }
+  .ee-member-badge { display: none; }
   .ee-signin-meta { display: none; }
   .ee-events-seal { width: 104px; height: 104px; }
   .ee-nav-cta { gap: 6px; }
@@ -505,12 +508,10 @@ a { color: inherit; text-decoration: none; }
   }
 
   /* Hero */
-  .ee-hero { grid-template-columns: 1fr; min-height: 0; }
-  .ee-hero-inner { padding: 48px 20px 36px; }
-  .ee-hero-tagline { font-size: 22px; margin-bottom: 14px; }
-  .ee-hero-headline { font-size: clamp(48px, 17vw, 84px); }
-  .ee-hero-photo { aspect-ratio: 5 / 4; }
-  .ee-hero-photo::after { display: none; }
+  .ee-hero { height: auto; }
+  .ee-hero-inner { padding: 72px 20px 80px; }
+  .ee-hero-headline { font-size: 52px; line-height: 0.96; }
+  .ee-hero::after { background: linear-gradient(180deg, rgba(23,26,30,0.72) 0%, rgba(23,26,30,0.88) 100%); }
   .ee-tiles { grid-template-columns: 1fr; padding: 20px; gap: 12px; }
   .ee-tile { min-height: 118px; padding: 20px; }
 }

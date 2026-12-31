@@ -7,6 +7,18 @@ import Link from 'next/link';
 import EELogo from '../components/EELogo';
 import EEPhoto from '../components/EEPhoto';
 
+/** Back to the page that asked for sign-in, if it's one of ours. */
+function afterSignIn(): string {
+  const target = new URLSearchParams(window.location.search).get('redirect_url');
+  if (!target) return '/today';
+  try {
+    const url = new URL(target, window.location.origin);
+    return url.origin === window.location.origin ? url.pathname + url.search : '/today';
+  } catch {
+    return '/today';
+  }
+}
+
 export default function SignInPage() {
   const { isLoaded, signIn, setActive } = useSignIn();
   const { isSignedIn, isLoaded: userLoaded } = useUser();
@@ -81,7 +93,7 @@ export default function SignInPage() {
       }
       if (result.status === 'complete') {
         await setActive({ session: result.createdSessionId });
-        router.push('/today');
+        router.push(afterSignIn());
       } else if (result.status === 'needs_second_factor') {
         const supported = result.supportedSecondFactors ?? [];
         const strategies: string[] = supported.map((f) => f.strategy);
@@ -126,7 +138,7 @@ export default function SignInPage() {
       });
       if (result.status === 'complete') {
         await setActive({ session: result.createdSessionId });
-        router.push('/today');
+        router.push(afterSignIn());
       } else {
         setError(`Could not finish signing in (${result.status}).`);
       }
@@ -158,7 +170,7 @@ export default function SignInPage() {
       {/* Top strip */}
       <div style={{
         position: 'relative',
-        padding: '32px 56px',
+        padding: '32px var(--ee-gutter)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -178,7 +190,7 @@ export default function SignInPage() {
 
       <div className="ee-signin-grid" style={{ position: 'relative' }}>
         {/* Left — manifesto */}
-        <div className="ee-signin-manifesto" style={{ padding: '80px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div className="ee-signin-manifesto" style={{ padding: '80px var(--ee-gutter)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
             <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>§ AUTHENTICATE</div>
             <h1 style={{

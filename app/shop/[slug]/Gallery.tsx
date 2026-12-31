@@ -24,7 +24,7 @@ export default function Gallery({ images, name }: { images: string[]; name: stri
               aria-pressed={i === active}
               style={{
                 padding: 0, background: 'none', cursor: 'pointer', overflow: 'hidden', borderRadius: 6,
-                border: i === active ? '2px solid var(--ee-panel)' : '2px solid transparent',
+                border: i === active ? '2px solid var(--ee-ivory)' : '2px solid transparent',
               }}
             >
               <EEPhoto tone="paper" src={src} alt="" style={{ aspectRatio: '4/5' }} />

@@ -24,7 +24,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <div style={{ background: 'var(--ee-bg)' }}>
       <EENav />
 
-      <div style={{ padding: '24px 56px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }} className="ee-shop-crumbs">
+      <div style={{ padding: '24px var(--ee-gutter) 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }} className="ee-shop-crumbs">
         <Link href="/shop" className="ee-mono" style={{ color: 'var(--ee-ink-2)' }}>← All products</Link>
         <CartLink />
       </div>

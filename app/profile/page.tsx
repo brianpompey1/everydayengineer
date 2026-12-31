@@ -54,7 +54,7 @@ export default async function ProfilePage() {
       </section>
 
       {/* Profile header */}
-      <section style={{ padding: '0 56px', marginTop: -100, position: 'relative' }}>
+      <section style={{ padding: '0 var(--ee-gutter)', marginTop: -100, position: 'relative' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 32, alignItems: 'flex-end', flexWrap: 'wrap' }}>
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -86,7 +86,7 @@ export default async function ProfilePage() {
       </section>
 
       {/* 2-col body */}
-      <section style={{ padding: '48px 56px 96px', display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 48 }}>
+      <section style={{ padding: '48px var(--ee-gutter) 96px', display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 48 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 48 }}>
           {/* Bio */}
           {complete ? (

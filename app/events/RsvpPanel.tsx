@@ -531,7 +531,7 @@ function ChoiceCard({ title, body, selected, onClick }: { title: string; body: s
         textAlign: 'left', cursor: 'pointer', padding: 18, borderRadius: 10,
         background: selected ? 'var(--ee-panel)' : 'var(--ee-bg)',
         color: selected ? '#fff' : 'var(--ee-ink)',
-        border: selected ? '1px solid var(--ee-panel)' : '1px solid var(--ee-line)',
+        border: selected ? '1px solid var(--ee-ivory)' : '1px solid var(--ee-line)',
         transition: 'background 120ms ease, border-color 120ms ease',
       }}
     >

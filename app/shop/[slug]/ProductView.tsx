@@ -73,7 +73,7 @@ export default function ProductView({ product, catalog, email }: { product: Prod
                   aria-pressed={selected}
                   style={{
                     minWidth: 56, padding: '12px 14px', borderRadius: 6, cursor: 'pointer', fontWeight: 600, fontSize: 14,
-                    border: selected ? '1px solid var(--ee-panel)' : '1px solid var(--ee-line)',
+                    border: selected ? '1px solid var(--ee-ivory)' : '1px solid var(--ee-line)',
                     background: selected ? 'var(--ee-panel)' : 'var(--ee-bg)',
                     color: selected ? '#fff' : out ? 'var(--ee-ink-3)' : 'var(--ee-ink)',
                     textDecoration: out ? 'line-through' : 'none',

@@ -9,7 +9,7 @@ export default function AboutPage() {
       <EENav />
 
       {/* Masthead */}
-      <section style={{ padding: '40px 56px 0' }}>
+      <section style={{ padding: '40px var(--ee-gutter) 0' }}>
         <div
           style={{
             display: 'flex',
@@ -28,19 +28,13 @@ export default function AboutPage() {
       </section>
 
       {/* Founder */}
-      <section style={{ padding: '64px 56px' }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 56,
-            alignItems: 'center',
-          }}
-        >
+      <section style={{ padding: '64px var(--ee-gutter)' }}>
+        <div className="ee-grid-founder">
           <div style={{ position: 'relative', aspectRatio: '4/5', borderRadius: 8, overflow: 'hidden' }}>
             <Image
-              src="/founder.png"
+              src="/founder.jpg"
               alt="Guitry Germain, Founder"
+            sizes="(max-width: 767px) 100vw, 50vw"
               fill
               style={{ objectFit: 'cover', objectPosition: 'top' }}
             />
@@ -49,7 +43,7 @@ export default function AboutPage() {
             <div className="ee-eyebrow">THE FOUNDER</div>
             <h1
               className="ee-h1"
-              style={{ marginTop: 16, fontSize: 56 }}
+              style={{ marginTop: 16, fontSize: 'clamp(38px, 6vw, 56px)' }}
             >
               Meet Guitry Germain
             </h1>
@@ -78,7 +72,7 @@ export default function AboutPage() {
       </section>
 
       {/* About the club */}
-      <section id="community" style={{ padding: '96px 56px', background: 'var(--ee-surface)', scrollMarginTop: 80 }}>
+      <section id="community" style={{ padding: '96px var(--ee-gutter)', background: 'var(--ee-surface)', scrollMarginTop: 80 }}>
         <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
           <div className="ee-eyebrow">ABOUT EVERYDAY ENGINEER CLUB</div>
           <h2
@@ -86,7 +80,7 @@ export default function AboutPage() {
               fontFamily: 'var(--ee-display)',
               fontStyle: 'italic',
               fontWeight: 400,
-              fontSize: 56,
+              fontSize: 'clamp(34px, 6vw, 56px)',
               margin: '16px 0 0',
               letterSpacing: '-0.02em',
             }}
@@ -114,7 +108,7 @@ export default function AboutPage() {
       {/* Closing CTA */}
       <section
         style={{
-          padding: '120px 56px',
+          padding: '120px var(--ee-gutter)',
           background: 'var(--ee-panel)',
           color: '#fff',
           textAlign: 'center',
@@ -124,7 +118,7 @@ export default function AboutPage() {
           style={{
             fontFamily: 'var(--ee-display)',
             fontStyle: 'italic',
-            fontSize: 64,
+            fontSize: 'clamp(40px, 7vw, 64px)',
             lineHeight: 1.1,
             maxWidth: 700,
             margin: '0 auto 48px',

@@ -156,7 +156,7 @@ export default function SignUpPage() {
     <div className="ee-signup-panel" style={{ position: 'relative', overflow: 'hidden' }}>
       <EEPhoto tone="court" label="" style={{ position: 'absolute', inset: 0, borderRadius: 0 }} />
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(23,26,30,0.45) 0%, rgba(23,26,30,0.88) 100%)' }} />
-      <div style={{ position: 'relative', padding: '64px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '100%', color: '#fff' }}>
+      <div style={{ position: 'relative', padding: '64px var(--ee-gutter)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '100%', color: '#fff' }}>
         <div>
           <div className="ee-mono" style={{ color: 'var(--ee-accent)' }}>WHAT'S INCLUDED · FREE FOREVER</div>
           <div style={{ marginTop: 32, display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -181,7 +181,7 @@ export default function SignUpPage() {
   if (step === 'verify') {
     return (
       <div className="ee-signup-grid" style={{ background: 'var(--ee-bg)' }}>
-        <div className="ee-signup-form" style={{ padding: '48px 64px', display: 'flex', flexDirection: 'column' }}>
+        <div className="ee-signup-form" style={{ padding: '48px var(--ee-gutter)', display: 'flex', flexDirection: 'column' }}>
           <EELogo />
           <div style={{ flex: 1, paddingTop: 28, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 460 }}>
             <div className="ee-eyebrow">VERIFY YOUR EMAIL</div>
@@ -249,7 +249,7 @@ export default function SignUpPage() {
   // ── Sign-up form ──
   return (
     <div className="ee-signup-grid" style={{ background: 'var(--ee-bg)' }}>
-      <div className="ee-signup-form" style={{ padding: '48px 64px', display: 'flex', flexDirection: 'column' }}>
+      <div className="ee-signup-form" style={{ padding: '48px var(--ee-gutter)', display: 'flex', flexDirection: 'column' }}>
         <EELogo />
 
         <div style={{ flex: 1, paddingTop: 28, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 460 }}>
@@ -268,7 +268,7 @@ export default function SignUpPage() {
           )}
 
           <form onSubmit={handleSignUp} style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 32 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 12 }}>
               <div>
                 <label className="ee-label">First name</label>
                 <input className="ee-input" name="firstName" autoComplete="given-name" placeholder="Marcus" value={firstName} onChange={e => setFirstName(e.target.value)} required />
